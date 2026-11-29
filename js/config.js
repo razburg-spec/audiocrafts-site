@@ -9,8 +9,8 @@ window.RBA_CONFIG = {
   // An empty clientToken or priceId hides the subscription box.
   paddle: /\.rbaudiocrafts\.pages\.dev$/.test(location.hostname) ? {
     environment: "sandbox",
-    clientToken: "",
-    priceId: ""
+    clientToken: "test_038efef6407aa4186ff3d409024",
+    priceId: "pri_01m8m7vr7v1n4qg16x9enyhyvw"
   } : {
     environment: "production",
     clientToken: "",
