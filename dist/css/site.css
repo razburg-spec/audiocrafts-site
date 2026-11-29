@@ -238,13 +238,13 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-
 .dd-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:6px;font:500 14.5px/1.6 var(--body);color:var(--muted);background:none;border:0;cursor:pointer;transition:color .15s,background .15s}
 .dd-btn svg{width:13px;height:13px;transition:transform .2s}
 .dd-btn:hover,.dd-btn.on,.dd:focus-within .dd-btn,.dd.open .dd-btn{color:var(--text);background:rgba(255,255,255,.04)}
-.dd-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);display:grid;grid-template-columns:1fr 1fr;gap:6px;width:560px;padding:10px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s}
+.dd-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);display:grid;grid-template-columns:1fr 1fr .8fr;gap:6px;width:780px;padding:10px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s}
 .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .dd:hover .dd-panel,.dd:focus-within .dd-panel,.dd.open .dd-panel{opacity:1;visibility:visible;transform:translateX(-50%)}
 .dd:hover .dd-btn svg,.dd.open .dd-btn svg{transform:rotate(180deg)}
 .dd-col{padding:8px;border-radius:8px}
 .dd-col.pro{background:linear-gradient(180deg,rgba(255,180,94,.06),transparent)}
-.dd-h{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:6px 10px 10px}
+.dd-h{display:flex;align-items:center;min-height:36px;box-sizing:border-box;gap:8px;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:6px 10px 10px}
 .dd-col.pro .dd-h{color:#C9A27A}
 .dd-col.pro .soon{--accent:var(--amber);font-size:9px;padding:3px 7px}
 .tagfree{font:700 9px/1 var(--body);letter-spacing:.14em;color:var(--green);border:1px solid rgba(94,224,160,.4);background:rgba(94,224,160,.08);border-radius:999px;padding:3px 7px}
