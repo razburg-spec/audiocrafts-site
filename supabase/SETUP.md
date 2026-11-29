@@ -90,3 +90,21 @@ Add an admin (SQL editor; do not commit emails to this public repo):
 insert into public.admins (user_id) select id from auth.users where email = '<email>'
 on conflict do nothing;
 ```
+
+## 4. Pro Partner Pack subscription (Paddle Billing)
+1. SQL Editor → run `supabase/paddle.sql` (also included at the end of `schema.sql`).
+2. Paddle → Catalog: product "Pro Partner Pack", price $4.99 / month.
+3. Paddle → Developer tools → Authentication: a client-side token. Put it and the
+   price id (`pri_...`) in `js/config.js` → `paddle` (sandbox block for preview deploys,
+   production block for the live site).
+4. Paddle → Developer tools → Notifications: new destination
+   `https://audiocrafts.razburg.com/api/paddle-webhook` (sandbox: the preview URL also
+   works), events `subscription.*`. Copy its secret key into Supabase yourself:
+   `insert into private.settings (key, value) values ('paddle_secret_sandbox', '<secret>') on conflict (key) do update set value = excluded.value;`
+   (`paddle_secret_live` for the live account).
+5. Paddle → Checkout settings: default payment link = `https://audiocrafts.razburg.com/account/`
+   (live also needs the domain approved in Paddle).
+6. Mark subscription plugins: `update products set needs_subscription = true where slug in ('gravity','vertex','razor');`
+7. Before launch: `update private.settings set value = 'false' where key = 'paddle_sandbox_entitles';`
+
+`public.paddle_events` logs every webhook (result: applied / applied_no_user / ignored).

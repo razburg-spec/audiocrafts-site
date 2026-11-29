@@ -82,6 +82,13 @@ input:focus{outline:none;border-color:var(--blue)}
 .confirm.show{display:block}
 .confirm p{font-size:14px;color:var(--muted);margin-bottom:12px}
 .btn.red{background:rgba(255,122,122,.14);border:1px solid rgba(255,122,122,.5);color:var(--red)}
+.pro{padding:26px 28px;margin-bottom:22px;--accent:var(--amber);display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center}
+.pro .pname{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-family:"Inter Tight","Inter",sans-serif}
+.pro p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:560px}
+.pro .price{font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em}
+.pro .side{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.pro .links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.pro .msg{grid-column:1/-1}
 .hidden{display:none!important}
 /* site redesign: shared type and buttons (visual only) */
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
@@ -95,7 +102,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 .btn.primary{background:#2A63E0;box-shadow:none}.btn.primary:hover{background:#3a72ee;filter:none}
 .btn.small{font-size:13px}
 .card::before{opacity:.7}
-@media (max-width:720px){.prod{grid-template-columns:1fr}.prod .side{text-align:left}.body{grid-template-columns:1fr}.who span{display:none}}
+@media (max-width:720px){.prod,.pro{grid-template-columns:1fr}.prod .side{text-align:left}.pro .side{align-items:flex-start}.pro .links{justify-content:flex-start}.body{grid-template-columns:1fr}.who span{display:none}}
 </style>
 </head>
 <body>
@@ -164,6 +171,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <h1>My plugins</h1>
 <p class="lead">The First Partner Pack is free. Add a plugin to your library to download it. The first time you open it, click Activate in the plugin and approve it here. Each plugin runs on up to two computers.</p>
 <div class="card act hidden" id="act"></div>
+<div class="card pro hidden" id="pro"></div>
 <div class="msg" id="dash-msg" style="margin-bottom:20px"></div>
 <div class="grid" id="products"></div>
 <div class="danger"><button class="linkbtn" id="to-delete" style="color:var(--faint)">Delete my account</button></div>
@@ -327,6 +335,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
         var t = r.error.message || "";
         if (/limit_reached/.test(t)) t = name + " is already active on two computers. Remove one below, then click Activate again.";
         else if (/unknown_product/.test(t)) t = "This plugin cannot be activated here.";
+        else if (/subscription_required/.test(t)) t = name + " is part of the Pro Partner Pack. Subscribe below, then click Activate again.";
         else t = "Activation failed. Please try again. (" + t + ")";
         msg($("act-msg"), t);
         return;
@@ -337,6 +346,84 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       box.innerHTML = '<h2>' + esc(name) + ' is activated</h2><p>Go back to your DAW. ' + esc(name) + ' unlocks by itself within a few seconds. You can close this tab.</p>';
     });
     box.scrollIntoView({ block: "start" });
+  }
+
+
+  // ── Pro Partner Pack subscription (Paddle Billing) ──
+  var pcfg = cfg.paddle || {};
+  var proEnabled = !!(pcfg.clientToken && pcfg.priceId);
+  var paddleReady = null, proSession = null, proWaiting = false;
+  function loadPaddle() {
+    if (paddleReady) return paddleReady;
+    paddleReady = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      s.onload = function () {
+        try {
+          if (pcfg.environment === "sandbox") window.Paddle.Environment.set("sandbox");
+          window.Paddle.Initialize({
+            token: pcfg.clientToken,
+            eventCallback: function (ev) {
+              if (ev && ev.name === "checkout.completed") { proWaiting = true; waitForPro(0); }
+            }
+          });
+          resolve(window.Paddle);
+        } catch (e) { reject(e); }
+      };
+      s.onerror = function () { paddleReady = null; reject(new Error("Paddle could not load")); };
+      document.head.appendChild(s);
+    });
+    return paddleReady;
+  }
+  async function waitForPro(n) {
+    var r = await sb.rpc("my_pro");
+    if (r.data === true || n >= 20) { proWaiting = false; if (proSession) loadDashboard(proSession); return; }
+    if (n === 0 && proSession) renderPro(proSession, null);
+    setTimeout(function () { waitForPro(n + 1); }, 3000);
+  }
+  function fmtDate(d) { return d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : ""; }
+  function renderPro(session, sub) {
+    proSession = session;
+    var box = $("pro");
+    if (!proEnabled) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    var title = '<div><div class="pname">Pro Partner Pack</div>';
+    if (proWaiting) {
+      box.innerHTML = title + '<p>Thank you! We are confirming your subscription with Paddle. This takes a few seconds.</p></div><div class="side"><span class="status">Confirming…</span></div>';
+      return;
+    }
+    var active = sub && ["active", "trialing", "past_due"].indexOf(sub.status) >= 0;
+    if (active) {
+      var line;
+      if (sub.scheduled_change === "cancel") line = "Cancelled. Your Pro tools keep working until " + fmtDate(sub.scheduled_change_at || sub.current_period_end) + ".";
+      else if (sub.status === "past_due") line = "Your last payment did not go through. Please update your payment method to keep your Pro tools.";
+      else line = "Active. Renews on " + fmtDate(sub.current_period_end) + ".";
+      var links = [];
+      if (sub.update_payment_url) links.push('<a href="' + esc(sub.update_payment_url) + '" target="_blank" rel="noopener">Update payment method</a>');
+      if (sub.cancel_url && sub.scheduled_change !== "cancel") links.push('<a href="' + esc(sub.cancel_url) + '" target="_blank" rel="noopener">Cancel subscription</a>');
+      box.innerHTML = title + '<p>' + esc(line) + ' Gravity, Vertex, Razor and every future Pro tool are included. Each one runs on up to two computers.</p>' +
+        (sub.environment === "sandbox" ? '<p class="price">Test subscription (sandbox)</p>' : '') + '</div>' +
+        '<div class="side"><span class="status on">' + (sub.status === "past_due" ? "Payment due" : "Subscribed") + '</span>' + (links.length ? '<div class="links">' + links.join("") + '</div>' : '') + '</div>';
+      return;
+    }
+    box.innerHTML = title + '<p>Gravity, Vertex and Razor, plus every Pro tool we release later, at the same fixed price. Cancel any time. Each plugin runs on up to two computers.</p>' +
+      '<div class="price">$4.99 / month' + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div></div>' +
+      '<div class="side"><button class="btn primary small" id="pro-go">Subscribe</button></div><div class="msg" id="pro-msg"></div>';
+    $("pro-go").addEventListener("click", async function () {
+      var b = this; b.disabled = true;
+      try {
+        var P = await loadPaddle();
+        P.Checkout.open({
+          items: [{ priceId: pcfg.priceId, quantity: 1 }],
+          customer: { email: session.user.email },
+          customData: { user_id: session.user.id },
+          settings: { displayMode: "overlay", theme: "dark", allowLogout: false }
+        });
+      } catch (e) {
+        msg($("pro-msg"), "Checkout could not open. Please refresh the page and try again.");
+      }
+      b.disabled = false;
+    });
   }
 
   // ── Dashboard ──
@@ -352,7 +439,8 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       sb.from("products").select("*").eq("available", true).order("sort"),
       sb.from("downloads").select("*").eq("published", true).order("platform"),
       sb.rpc("my_plugins"),
-      sb.from("activations").select("id,product_slug,machine_name,created_at,last_seen").order("created_at")
+      sb.from("activations").select("id,product_slug,machine_name,created_at,last_seen").order("created_at"),
+      proEnabled ? sb.from("subscriptions").select("environment,status,current_period_end,scheduled_change,scheduled_change_at,cancel_url,update_payment_url,updated_at").order("updated_at", { ascending: false }) : Promise.resolve({ data: [] })
     ]);
     var err = res[0].error || res[1].error || res[2].error || res[3].error;
     if (err) { msg($("dash-msg"), "We could not load your plugins. Please refresh the page. (" + err.message + ")"); return; }
@@ -362,6 +450,9 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     var names = {}; res[0].data.forEach(function (p) { names[p.slug] = p.name; });
     var wrap = $("products"); wrap.innerHTML = "";
     renderActivationRequest(session, names, pcs);
+    var subs = (res[4] && res[4].data) || [];
+    var liveSub = subs.filter(function (x) { return ["active", "trialing", "past_due"].indexOf(x.status) >= 0; })[0] || null;
+    renderPro(session, liveSub);
 
     res[0].data.forEach(function (p) {
       var owned = !!mine[p.slug];
@@ -369,7 +460,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       card.className = "card prod"; card.id = "p-" + p.slug;
       card.style.setProperty("--accent", ACCENT[p.slug] || "var(--cyan)");
       var side = owned ? '<span class="status on">In your library</span>'
-        : '<button class="btn primary small" data-claim="' + esc(p.slug) + '">Add to my plugins · Free</button>';
+        : '<button class="btn primary small" data-claim="' + esc(p.slug) + '">Add to my plugins · ' + (p.needs_subscription ? 'Pro' : 'Free') + '</button>';
       var html = '<div><div class="pname">' + esc(p.name) + '</div><div class="caps ptype">' + esc(p.tagline) + '</div></div><div class="side">' + side + '</div>';
       if (owned) {
         var lic = "";
