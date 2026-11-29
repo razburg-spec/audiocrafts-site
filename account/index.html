@@ -77,7 +77,8 @@ input:focus{outline:none;border-color:var(--blue)}
 .dl .meta{font-size:13px;color:var(--muted);line-height:1.4}
 .dl .meta b{color:var(--text);font-weight:600;display:block;font-size:14px}
 .empty{font-size:14px;color:var(--muted)}
-.prefs{margin-top:22px;padding:20px 24px}
+.prefs{margin-top:22px;padding:20px 24px;transition:box-shadow .4s}
+.prefs.glow{box-shadow:0 0 0 2px var(--cyan),0 0 28px rgba(141,220,255,.35)}
 .danger{margin-top:50px;font-size:13px;color:var(--faint);text-align:center}
 .confirm{display:none;max-width:420px;margin:14px auto 0;padding:18px;text-align:left}
 .confirm.show{display:block}
@@ -308,6 +309,22 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     msg(out, on ? "Thanks. You will get our email updates." : "Done. You will not get email updates.", true);
   });
 
+  // "Keep me posted" links in our emails open /account/?updates=1: after sign-in,
+  // turn email updates on (the click is the opt-in) and show the switch so it can be undone.
+  var wantUpdates = new URLSearchParams(location.search).get("updates") === "1";
+  async function optInFromLink() {
+    history.replaceState(null, "", location.pathname + location.hash);
+    var box = $("pref-news"), card = box.closest(".prefs"), out = $("pref-msg");
+    if (!box.checked) {
+      box.checked = true;
+      var r = await sb.auth.updateUser({ data: { marketing_opt_in: true, marketing_opt_in_at: new Date().toISOString() } });
+      if (r.error) { box.checked = false; msg(out, "Could not save your choice: " + r.error.message); }
+      else msg(out, "You're in. We'll keep you posted. Changed your mind? Untick the box.", true);
+    } else msg(out, "You're already on the list. Thanks!", true);
+    card.classList.add("glow"); card.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(function () { card.classList.remove("glow"); }, 4000);
+  }
+
   // ── Delete account ──
   $("to-delete").addEventListener("click", function () { $("confirm").classList.add("show"); $("confirm-text").focus(); });
   $("cancel-delete").addEventListener("click", function () { $("confirm").classList.remove("show"); $("confirm-text").value = ""; $("do-delete").disabled = true; });
@@ -365,6 +382,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     sb.rpc("is_admin").then(function (r) { $("admin-link").classList.toggle("hidden", r.data !== true); });
     var meta = session.user.user_metadata || {};
     $("pref-news").checked = meta.marketing_opt_in === true;
+    if (wantUpdates) { wantUpdates = false; optInFromLink(); }
     var want = pendingClaim();
     if (want) { clearClaim(); await sb.rpc("claim_plugin", { p_slug: want }); }
 
@@ -462,6 +480,10 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "INITIAL_SESSION") setTimeout(function () { render(session); }, 0);
   });
   if (pendingClaim()) setMode("signup");
+  if (wantUpdates && !pendingActivation()) {
+    setMode("signin");
+    msg($("auth-msg"), "Sign in to turn on email updates. New here? Create a free account first.", true);
+  }
   if (pendingActivation()) {
     setMode("signin");
     msg($("auth-msg"), "Sign in (or create a free account) to activate your plugin on this computer.", true);
