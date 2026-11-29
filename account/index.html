@@ -77,6 +77,8 @@ input:focus{outline:none;border-color:var(--blue)}
 .dl .meta{font-size:13px;color:var(--muted);line-height:1.4}
 .dl .meta b{color:var(--text);font-weight:600;display:block;font-size:14px}
 .empty{font-size:14px;color:var(--muted)}
+.prefs{margin-top:22px;padding:20px 24px;transition:box-shadow .4s}
+.prefs.glow{box-shadow:0 0 0 2px var(--cyan),0 0 28px rgba(141,220,255,.35)}
 .danger{margin-top:50px;font-size:13px;color:var(--faint);text-align:center}
 .confirm{display:none;max-width:420px;margin:14px auto 0;padding:18px;text-align:left}
 .confirm.show{display:block}
@@ -123,6 +125,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <label for="password">Password</label>
 <input id="password" type="password" autocomplete="new-password" minlength="8" required>
 <div class="check" id="terms-row"><input type="checkbox" id="terms"><label for="terms" style="margin:0">I agree to the <a href="../terms/" target="_blank">Terms of Use</a> and the <a href="../privacy/" target="_blank">Privacy Policy</a>.</label></div>
+<div class="check" id="news-row"><input type="checkbox" id="news"><label for="news" style="margin:0">Email me about new plugins, updates and offers. Optional, and you can unsubscribe at any time.</label></div>
 <button class="btn primary" type="submit" id="auth-submit">Create free account</button>
 <div class="aux"><button type="button" class="linkbtn hidden" id="to-forgot">Forgot password?</button><span></span></div>
 <div class="msg" id="auth-msg"></div>
@@ -166,6 +169,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <div class="card act hidden" id="act"></div>
 <div class="msg" id="dash-msg" style="margin-bottom:20px"></div>
 <div class="grid" id="products"></div>
+<div class="card prefs"><div class="check" style="margin:0"><input type="checkbox" id="pref-news"><label for="pref-news" style="margin:0"><b style="color:var(--text);font-weight:600">Email updates.</b> Send me news about new plugins, updates and offers. You can turn this off here or with the unsubscribe link in any email.</label></div><div class="msg" id="pref-msg"></div></div>
 <div class="danger"><button class="linkbtn" id="to-delete" style="color:var(--faint)">Delete my account</button></div>
 <div class="card confirm" id="confirm">
 <p>This permanently deletes your account and your plugin library. Your activated computers are deactivated too. Type <b>DELETE</b> to confirm.</p>
@@ -235,6 +239,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     mode = m2;
     document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === m2); });
     $("terms-row").classList.toggle("hidden", m2 !== "signup");
+    $("news-row").classList.toggle("hidden", m2 !== "signup");
     $("to-forgot").classList.toggle("hidden", m2 !== "signin");
     $("auth-submit").textContent = m2 === "signup" ? "Create free account" : "Sign in";
     $("password").setAttribute("autocomplete", m2 === "signup" ? "new-password" : "current-password");
@@ -253,7 +258,11 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     btn.disabled = true;
     try {
       if (mode === "signup") {
-        var r = await sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: here } });
+        var news = $("news").checked;
+        var r = await sb.auth.signUp({ email: email, password: pw, options: {
+          emailRedirectTo: here,
+          data: { marketing_opt_in: news, marketing_opt_in_at: news ? new Date().toISOString() : null }
+        } });
         if (r.error) throw r.error;
         if (!r.data.session) msg(out, "Almost there. We sent a confirmation link to " + email + ". Open it to activate your account.", true);
       } else {
@@ -289,6 +298,32 @@ h1{font-weight:700!important;letter-spacing:-.025em}
   });
 
   $("signout").addEventListener("click", async function () { await sb.auth.signOut(); });
+
+  // ── Email updates (marketing consent) ──
+  $("pref-news").addEventListener("change", async function () {
+    var on = this.checked, box = this, out = $("pref-msg");
+    box.disabled = true;
+    var r = await sb.auth.updateUser({ data: { marketing_opt_in: on, marketing_opt_in_at: on ? new Date().toISOString() : null } });
+    box.disabled = false;
+    if (r.error) { box.checked = !on; return msg(out, "Could not save your choice: " + r.error.message); }
+    msg(out, on ? "Thanks. You will get our email updates." : "Done. You will not get email updates.", true);
+  });
+
+  // "Keep me posted" links in our emails open /account/?updates=1: after sign-in,
+  // turn email updates on (the click is the opt-in) and show the switch so it can be undone.
+  var wantUpdates = new URLSearchParams(location.search).get("updates") === "1";
+  async function optInFromLink() {
+    history.replaceState(null, "", location.pathname + location.hash);
+    var box = $("pref-news"), card = box.closest(".prefs"), out = $("pref-msg");
+    if (!box.checked) {
+      box.checked = true;
+      var r = await sb.auth.updateUser({ data: { marketing_opt_in: true, marketing_opt_in_at: new Date().toISOString() } });
+      if (r.error) { box.checked = false; msg(out, "Could not save your choice: " + r.error.message); }
+      else msg(out, "You're in. We'll keep you posted. Changed your mind? Untick the box.", true);
+    } else msg(out, "You're already on the list. Thanks!", true);
+    card.classList.add("glow"); card.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(function () { card.classList.remove("glow"); }, 4000);
+  }
 
   // ── Delete account ──
   $("to-delete").addEventListener("click", function () { $("confirm").classList.add("show"); $("confirm-text").focus(); });
@@ -345,6 +380,9 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     $("who").classList.remove("hidden");
     show("v-dash");
     sb.rpc("is_admin").then(function (r) { $("admin-link").classList.toggle("hidden", r.data !== true); });
+    var meta = session.user.user_metadata || {};
+    $("pref-news").checked = meta.marketing_opt_in === true;
+    if (wantUpdates) { wantUpdates = false; optInFromLink(); }
     var want = pendingClaim();
     if (want) { clearClaim(); await sb.rpc("claim_plugin", { p_slug: want }); }
 
@@ -442,6 +480,10 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "INITIAL_SESSION") setTimeout(function () { render(session); }, 0);
   });
   if (pendingClaim()) setMode("signup");
+  if (wantUpdates && !pendingActivation()) {
+    setMode("signin");
+    msg($("auth-msg"), "Sign in to turn on email updates. New here? Create a free account first.", true);
+  }
   if (pendingActivation()) {
     setMode("signin");
     msg($("auth-msg"), "Sign in (or create a free account) to activate your plugin on this computer.", true);
