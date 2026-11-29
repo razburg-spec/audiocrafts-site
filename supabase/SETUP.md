@@ -104,7 +104,7 @@ on conflict do nothing;
    (`paddle_secret_live` for the live account).
 5. Paddle → Checkout settings: default payment link = `https://audiocrafts.razburg.com/account/`
    (live also needs the domain approved in Paddle).
-6. Mark subscription plugins: `update products set needs_subscription = true where slug in ('gravity','vertex','razor');`
+6. Run `supabase/pro-products.sql` (gravity, vertex, razor, propartnerrack; hidden until release).
 7. Before launch: `update private.settings set value = 'false' where key = 'paddle_sandbox_entitles';`
 
 `public.paddle_events` logs every webhook (result: applied / applied_no_user / ignored).
