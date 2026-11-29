@@ -53,37 +53,6 @@
     });
   }
 
-  // "Our Plugins" dropdown: click/keyboard toggle (hover opens it on desktop via CSS).
-  var dd = document.querySelector(".dd"), ddBtn = document.querySelector(".dd-btn");
-  if (dd && ddBtn) {
-    ddBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = dd.classList.toggle("open");
-      ddBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", function (e) {
-      if (!dd.contains(e.target)) { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); ddBtn.blur(); }
-    });
-  }
-
-  // Pro Partner Pack links open the announcement bar's peek panel.
-  var peek = document.getElementById("peek");
-  if (peek) {
-    if (location.hash === "#peek") peek.open = true;
-    document.addEventListener("click", function (e) {
-      var l = e.target.closest && e.target.closest("[data-peek]");
-      if (!l) return;
-      e.preventDefault();
-      peek.open = true;
-      if (dd) dd.classList.remove("open");
-      if (document.activeElement) document.activeElement.blur();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
   var items = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) {
     for (var j = 0; j < items.length; j++) items[j].classList.add("in");
