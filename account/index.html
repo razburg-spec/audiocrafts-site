@@ -85,7 +85,10 @@ input:focus{outline:none;border-color:var(--blue)}
 .pro{padding:26px 28px;margin-bottom:22px;--accent:var(--amber);display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center}
 .pro .pname{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-family:"Inter Tight","Inter",sans-serif}
 .pro p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:560px}
-.pro .price{font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em}
+.pro .perks{list-style:none;margin:14px 0 4px;display:grid;gap:7px;font-size:14.5px;color:var(--text)}
+.pro .perks li{position:relative;padding-left:24px}
+.pro .perks li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.pro .price{margin-top:12px;font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em}
 .pro .side{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .pro .links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 .pro .msg{grid-column:1/-1}
@@ -401,12 +404,19 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       var links = [];
       if (sub.update_payment_url) links.push('<a href="' + esc(sub.update_payment_url) + '" target="_blank" rel="noopener">Update payment method</a>');
       if (sub.cancel_url && sub.scheduled_change !== "cancel") links.push('<a href="' + esc(sub.cancel_url) + '" target="_blank" rel="noopener">Cancel subscription</a>');
-      box.innerHTML = title + '<p>' + esc(line) + ' Gravity, Vertex, Razor and every future Pro tool are included. Each one runs on up to two computers.</p>' +
+      box.innerHTML = title + '<p>' + esc(line) + ' Gravity, Vertex, Razor and every future Pro tool are included, with support, updates and new versions for macOS and Windows. Each plugin runs on up to two computers.</p>' +
         (sub.environment === "sandbox" ? '<p class="price">Test subscription (sandbox)</p>' : '') + '</div>' +
         '<div class="side"><span class="status on">' + (sub.status === "past_due" ? "Payment due" : "Subscribed") + '</span>' + (links.length ? '<div class="links">' + links.join("") + '</div>' : '') + '</div>';
       return;
     }
-    box.innerHTML = title + '<p>Gravity, Vertex and Razor, plus every Pro tool we release later, at the same fixed price. Cancel any time. Each plugin runs on up to two computers.</p>' +
+    box.innerHTML = title + '<p>Gravity, Vertex and Razor, plus every Pro tool we release later, for one fixed monthly price.</p>' +
+      '<ul class="perks">' +
+      '<li>Every future Pro tool joins your library at no extra cost</li>' +
+      '<li>Ongoing updates and new versions for macOS and Windows</li>' +
+      '<li>Support and customer service whenever you need help</li>' +
+      '<li>Full compatibility as your DAW and operating system change</li>' +
+      '</ul>' +
+      '<p>Unlike a one-time purchase, a subscription keeps you current. New tools arrive as they are released, and updates and support stay available, so you can keep working with our plugins without interruption. Cancel any time. Each plugin runs on up to two computers.</p>' +
       '<div class="price">$4.99 / month' + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div></div>' +
       '<div class="side"><button class="btn primary small" id="pro-go">Subscribe</button></div><div class="msg" id="pro-msg"></div>';
     $("pro-go").addEventListener("click", async function () {
