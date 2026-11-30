@@ -90,3 +90,15 @@ Add an admin (SQL editor; do not commit emails to this public repo):
 insert into public.admins (user_id) select id from auth.users where email = '<email>'
 on conflict do nothing;
 ```
+
+## Signed licences (plugins from December 2026 on)
+1. SQL Editor → run `supabase/licence.sql` (also at the end of `schema.sql`). Safe to run again,
+   and safe before or after `paddle.sql`.
+2. Cloudflare → Pages → rbaudiocrafts → Settings → Variables and Secrets: secret
+   `LICENCE_SIGNING_KEY` = the Ed25519 private key JWK (`{"kty":"OKP","crv":"Ed25519","d":"…","x":"…"}`),
+   for Production and Preview. Backup copy: `C:\Users\Owner\Documents\Claude\licence-signing` on the
+   studio PC. Never commit it. The matching public key is compiled into the plugins (lumen repo
+   `shared/rba/Licence.cpp`).
+3. Test: `curl -s -X POST https://audiocrafts.razburg.com/api/licence -d '{"token":"x"}'` answers
+   `{"ok":false}` (400), never a server error.
+
