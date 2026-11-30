@@ -136,6 +136,11 @@ input:focus{outline:none;border-color:var(--blue)}
 <div class="card"><h2>Devices</h2><p class="sub" style="margin-bottom:12px">Page views</p><div class="list" id="l-devices"></div></div>
 </div>
 
+<div class="card mb">
+<div class="chead"><div><h2>Accounts that look shared</h2><p class="sub">Last 7 days: accounts whose plugins asked for licences from more than 4 computers or more than 2 countries. Each account may activate 2 computers per plugin.</p></div></div>
+<div class="scroll"><table id="t-shared"></table></div>
+</div>
+
 <div class="card">
 <div class="chead"><div><h2>Registered users</h2><p class="sub" id="users-sub"></p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn small" id="export-news" title="Confirmed users who opted in to email updates, as CSV (for Resend or MailerLite)">Export email list</button><input type="search" id="q" placeholder="Search email or plugin"></div></div>
 <div class="scroll"><table id="t-users"></table></div>
@@ -200,6 +205,12 @@ input:focus{outline:none;border-color:var(--blue)}
     if (r[0].error) { show("v-denied"); return; }
     data = r[0].data;
     if (r[1] && !r[1].error) users = r[1].data || [];
+    sb.rpc("admin_licence_anomalies").then(function (x) {
+      var rows = (x && !x.error && x.data) || [];
+      $("t-shared").innerHTML = rows.length ? "<tr><th>Account</th><th class='n'>Computers</th><th class='n'>Countries</th><th class='n'>Licence requests</th><th>Last seen</th></tr>" + rows.map(function (a) {
+        return "<tr><td>" + esc(a.email) + "</td><td class='n'>" + n(a.computers) + "</td><td class='n'>" + n(a.countries) + "</td><td class='n'>" + n(a.requests) + "</td><td>" + ago(a.last_at) + "</td></tr>";
+      }).join("") : "<tr><td class='empty'>" + (x && x.error ? "Not available yet (run supabase/licence.sql)." : "Nothing suspicious.") + "</td></tr>";
+    });
     (data.products || []).forEach(function (p) { NAMES[p.slug] = p.name; });
     show("v-dash");
     render();
