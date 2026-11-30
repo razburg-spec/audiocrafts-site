@@ -52,6 +52,8 @@ input:focus{outline:none;border-color:var(--blue)}
 .note{font-size:13px;color:var(--faint);margin-top:18px;text-align:center}
 /* dashboard */
 .grid{display:grid;gap:22px}
+.grp{font-size:12px;font-weight:600;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:14px 0 -6px}
+.grp:first-child{margin-top:0}
 .prod{padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:start}
 .prod .pname{font-size:24px;font-weight:300;letter-spacing:.32em;text-transform:uppercase}
 .prod .ptype{color:var(--accent,var(--cyan));margin-top:4px}
@@ -110,13 +112,13 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <!-- Accounts not configured yet -->
 <section id="v-soon" class="hidden">
 <h1>Accounts are opening soon</h1>
-<p class="lead">Soon you will be able to create a free account here, add Raz Burg AudioCrafts plugins to your library and download the installers. The First Partner Pack, Chroma, Prism and Lumen, will be free, and so will the Convert app.</p>
+<p class="lead">Soon you will be able to create a free account here, add Raz Burg AudioCrafts plugins to your library and download the installers. The First Partner Pack, Chroma, Prism and Lumen, will be free. Our standalone Convert app will be free too.</p>
 </section>
 
 <!-- Signed out -->
 <section id="v-auth" class="hidden">
 <h1 style="text-align:center">Your plugin library.</h1>
-<p class="lead" style="margin:0 auto;text-align:center">Create a free account to add the First Partner Pack and Convert to your library and download the installers for Mac and Windows.</p>
+<p class="lead" style="margin:0 auto;text-align:center">Create a free account to add the First Partner Pack, Chroma, Prism and Lumen, to your library and download the installers for Mac and Windows. The free Convert app is there too, as a separate standalone tool.</p>
 <div class="card auth">
 <div class="tabs" role="tablist"><button class="on" data-tab="signup" role="tab">Create account</button><button data-tab="signin" role="tab">Sign in</button></div>
 <form id="f-auth" novalidate>
@@ -401,7 +403,17 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     var wrap = $("products"); wrap.innerHTML = "";
     renderActivationRequest(session, names, pcs);
 
-    res[0].data.forEach(function (p) {
+    // Standalone free tools (Convert) are listed apart from the plugins.
+    var TOOLS = { convert: true };
+    var plugins = res[0].data.filter(function (p) { return !TOOLS[p.slug]; });
+    var tools = res[0].data.filter(function (p) { return TOOLS[p.slug]; });
+    function groupHead(t) { var h = document.createElement("h2"); h.className = "grp"; h.textContent = t; wrap.appendChild(h); }
+    var listed = [];
+    if (plugins.length) { listed.push({ head: "Plugins" }); listed = listed.concat(plugins); }
+    if (tools.length) { listed.push({ head: "Free tools · not part of any pack" }); listed = listed.concat(tools); }
+
+    listed.forEach(function (p) {
+      if (p.head) { groupHead(p.head); return; }
       var owned = !!mine[p.slug];
       var card = document.createElement("div");
       card.className = "card prod"; card.id = "p-" + p.slug;
