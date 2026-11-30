@@ -91,7 +91,7 @@ insert into public.admins (user_id) select id from auth.users where email = '<em
 on conflict do nothing;
 ```
 
-## 4. Pro Partner Pack subscription (Paddle Billing)
+## 7. Pro Partner Pack subscription (Paddle Billing)
 1. SQL Editor → run `supabase/paddle.sql` (also included at the end of `schema.sql`).
 2. Paddle → Catalog: product "Pro Partner Pack", price $4.99 / month.
 3. Paddle → Developer tools → Authentication: a client-side token. Put it and the
