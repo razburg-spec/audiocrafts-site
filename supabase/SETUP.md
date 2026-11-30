@@ -90,3 +90,33 @@ Add an admin (SQL editor; do not commit emails to this public repo):
 insert into public.admins (user_id) select id from auth.users where email = '<email>'
 on conflict do nothing;
 ```
+
+## 7. Pro Partner Pack subscription (Paddle Billing)
+1. SQL Editor → run `supabase/paddle.sql` (also included at the end of `schema.sql`).
+2. Paddle → Catalog: product "Pro Partner Pack", price $4.99 / month.
+3. Paddle → Developer tools → Authentication: a client-side token. Put it and the
+   price id (`pri_...`) in `js/config.js` → `paddle` (sandbox block for preview deploys,
+   production block for the live site).
+4. Paddle → Developer tools → Notifications: new destination
+   `https://audiocrafts.razburg.com/api/paddle-webhook` (sandbox: the preview URL also
+   works), events `subscription.*`. Copy its secret key into Supabase yourself:
+   `insert into private.settings (key, value) values ('paddle_secret_sandbox', '<secret>') on conflict (key) do update set value = excluded.value;`
+   (`paddle_secret_live` for the live account).
+5. Paddle → Checkout settings: default payment link = `https://audiocrafts.razburg.com/account/`
+   (live also needs the domain approved in Paddle).
+6. Run `supabase/pro-products.sql` (gravity, vertex, razor, propartnerrack; hidden until release).
+7. Before launch: `update private.settings set value = 'false' where key = 'paddle_sandbox_entitles';`
+
+`public.paddle_events` logs every webhook (result: applied / applied_no_user / ignored).
+
+## Signed licences (plugins from December 2026 on)
+1. SQL Editor → run `supabase/licence.sql` (also at the end of `schema.sql`). Safe to run again,
+   and safe before or after `paddle.sql`.
+2. Cloudflare → Pages → rbaudiocrafts → Settings → Variables and Secrets: secret
+   `LICENCE_SIGNING_KEY` = the Ed25519 private key JWK (`{"kty":"OKP","crv":"Ed25519","d":"…","x":"…"}`),
+   for Production and Preview. Backup copy: `C:\Users\Owner\Documents\Claude\licence-signing` on the
+   studio PC. Never commit it. The matching public key is compiled into the plugins (lumen repo
+   `shared/rba/Licence.cpp`).
+3. Test: `curl -s -X POST https://audiocrafts.razburg.com/api/licence -d '{"token":"x"}'` answers
+   `{"ok":false}` (400), never a server error.
+
