@@ -524,10 +524,10 @@ where not exists (select 1 from public.downloads d where d.product_slug = 'conve
 insert into public.downloads (product_slug, platform, formats, version, min_os, public_url, size_bytes, note)
 select * from (values
   ('lumen',  'windows', 'AAX · VST3', '0.4.1', 'Windows 10/11 · 64-bit', '/files/lumen/Lumen-0.4.1-Windows-Setup.exe',   4711687::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.'),
-  ('lumen',  'mac',     'AAX · VST3 · AU', '0.4.1', 'macOS 11+ · Apple Silicon & Intel', '/files/lumen/Lumen-0.4.1-mac.pkg',   10863651::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
-  ('chroma', 'mac',     'AAX · VST3 · AU', '0.1.5', 'macOS 11+ · Apple Silicon & Intel', '/files/chroma/Chroma-0.1.5-mac.pkg', 10400206::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
+  ('lumen',  'mac',     'AAX · VST3 · AU', '0.5.1', 'macOS 11+ · Apple Silicon & Intel', '/files/lumen/Lumen-0.5.1-mac.pkg',   10064909::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
+  ('chroma', 'mac',     'AAX · VST3 · AU', '0.1.8', 'macOS 11+ · Apple Silicon & Intel', '/files/chroma/Chroma-0.1.8-mac.pkg', 9626826::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
   ('chroma', 'windows', 'AAX · VST3', '0.1.5', 'Windows 10/11 · 64-bit', '/files/chroma/Chroma-0.1.5-Windows-Setup.exe', 4659338::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.'),
-  ('prism',  'mac',     'AAX · VST3 · AU', '1.0.0', 'macOS 11+ · Apple Silicon & Intel', '/files/prism/Prism-1.0.0-mac.pkg', 10701536::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
+  ('prism',  'mac',     'AAX · VST3 · AU', '1.1.0', 'macOS 11+ · Apple Silicon & Intel', '/files/prism/Prism-1.1.0-mac.pkg', 9918262::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
   ('prism',  'windows', 'AAX · VST3', '1.0.0', 'Windows 10/11 · 64-bit', '/files/prism/Prism-1.0.0-Windows-Setup.exe', 4689155::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.')
 ) v(product_slug, platform, formats, version, min_os, public_url, size_bytes, note)
 where not exists (select 1 from public.downloads d where d.product_slug = v.product_slug and d.platform = v.platform);

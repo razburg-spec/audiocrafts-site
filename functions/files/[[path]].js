@@ -15,8 +15,11 @@ const MOVED = {
   "/files/lumen/Lumen-0.4.0-Windows-Setup.exe": "/files/lumen/Lumen-0.4.1-Windows-Setup.exe",
   "/files/chroma/Chroma-0.1.3-Windows-Setup.exe": "/files/chroma/Chroma-0.1.5-Windows-Setup.exe",
   "/files/chroma/Chroma-0.1.4-Windows-Setup.exe": "/files/chroma/Chroma-0.1.5-Windows-Setup.exe",
-  "/files/lumen/Lumen-0.3.1-mac.pkg": "/files/lumen/Lumen-0.4.1-mac.pkg",
-  "/files/chroma/Chroma-0.1.3-mac.pkg": "/files/chroma/Chroma-0.1.5-mac.pkg",
+  "/files/lumen/Lumen-0.3.1-mac.pkg": "/files/lumen/Lumen-0.5.1-mac.pkg",
+  "/files/chroma/Chroma-0.1.3-mac.pkg": "/files/chroma/Chroma-0.1.8-mac.pkg",
+  "/files/prism/Prism-1.0.0-mac.pkg": "/files/prism/Prism-1.1.0-mac.pkg",
+  "/files/chroma/Chroma-0.1.5-mac.pkg": "/files/chroma/Chroma-0.1.8-mac.pkg",
+  "/files/lumen/Lumen-0.4.1-mac.pkg": "/files/lumen/Lumen-0.5.1-mac.pkg",
 };
 
 // Files over Cloudflare Pages' 25 MiB limit are left out of the build
