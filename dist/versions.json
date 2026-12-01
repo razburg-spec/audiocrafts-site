@@ -1,30 +1,30 @@
 {
   "schema": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-12-01",
   "products": {
     "chroma": {
       "name": "Chroma",
-      "latest": "0.1.5",
-      "released": "2026-11-19",
+      "latest": "0.1.8",
+      "released": "2026-12-01",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=chroma",
       "notes_url": "https://audiocrafts.razburg.com/chroma/manual/",
-      "notes": "Activate with your free AudioCrafts account (2 computers)."
+      "notes": "New knob controls: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value (Pro Tools keys inside Pro Tools). Opens large and remembers its size."
     },
     "prism": {
       "name": "Prism",
-      "latest": "1.0.0",
-      "released": "2026-11-19",
+      "latest": "1.1.0",
+      "released": "2026-12-01",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=prism",
       "notes_url": "https://audiocrafts.razburg.com/prism/manual/",
-      "notes": "First public release: VST3, AU and AAX for Mac, VST3 for Windows."
+      "notes": "Pro-EQ controls: grab the curve to add a band, wheel over a band for Q, Low/High Cut at the edges, type notes, copy and paste bands. Knobs: Shift for fine, Cmd/Ctrl-click to reset, double-click to type."
     },
     "lumen": {
       "name": "Lumen",
-      "latest": "0.4.1",
-      "released": "2026-11-19",
+      "latest": "0.5.1",
+      "released": "2026-12-01",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=lumen",
       "notes_url": "https://audiocrafts.razburg.com/lumen/manual/",
-      "notes": "Rebuilt shimmer inside the reverb. Activate with your free AudioCrafts account (2 computers)."
+      "notes": "Smoother, denser and wider reverb tails. New knob controls: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value. Opens large and remembers its size."
     },
     "convert": {
       "name": "Convert",
