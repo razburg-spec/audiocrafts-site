@@ -5,7 +5,7 @@
 insert into public.products (slug, name, tagline, needs_ilok, needs_activation, needs_subscription, available, sort) values
   ('gravity',        'Gravity',          'Bus compressor · Pro Partner Pack',    false, true, true, false, 11),
   ('vertex',         'Vertex',           'Mastering limiter · Pro Partner Pack', false, true, true, false, 12),
-  ('razor',          'Razor',            'Clipper · Pro Partner Pack',           false, true, true, false, 13),
+  ('razor',          'Shear',            'Clipper · Pro Partner Pack',           false, true, true, false, 13),
   ('propartnerrack', 'Pro Partner Rack', 'The Pro Partner Pack in one rack',     false, true, true, false, 14)
 on conflict (slug) do update
   set name = excluded.name, tagline = excluded.tagline,
