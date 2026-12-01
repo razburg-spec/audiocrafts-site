@@ -25,7 +25,7 @@ b{color:var(--text);font-weight:600}ul{padding-left:20px}li{margin:6px 0}li::mar
 @media (max-width:760px){.wrap{grid-template-columns:1fr;gap:16px}nav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px}}
 main a{color:var(--cyan)}</style></head><body>
 <header><a href="../../"><img src="../../img/logo.svg" alt="">RAZ BURG AUDIOCRAFTS</a><a class="back" href="../../prism/">Back to Prism</a></header>
-<div class="wrap"><nav><a href="#modes">Modes</a><a href="#the-display">The display</a><a href="#working-on-the-graph">Working on the graph</a><a href="#listening-to-one-band">Listening to one band</a><a href="#linear-phase">Linear Phase</a><a href="#bands">Bands</a><a href="#output">Output</a><a href="#tips">Tips</a><a href="#general">General</a><a href="#licence">Licence</a><a href="#updates">Updates</a></nav><main>
+<div class="wrap"><nav><a href="#modes">Modes</a><a href="#the-display">The display</a><a href="#working-on-the-graph">Working on the graph</a><a href="#listening-to-one-band">Listening to one band</a><a href="#linear-phase">Linear Phase</a><a href="#bands">Bands</a><a href="#output">Output</a><a href="#tips">Tips</a><a href="#general">General</a><a href="#knobs">Knobs</a><a href="#licence">Licence</a><a href="#updates">Updates</a></nav><main>
 <img class="shot" src="../../img/prism.jpg" alt="Prism plugin window">
 <h1>Prism User Guide</h1>
 <p>Prism is a six-band EQ with six characters. The controls are the same in every mode, so you can switch modes freely and hear how the same curve sounds in a different voice.</p>
@@ -48,13 +48,15 @@ main a{color:var(--cyan)}</style></head><body>
 <p><b>Dragging</b></p>
 <ul>
 <li><b>Drag a point:</b> frequency and gain together. On a cut (no gain), up and down sets the corner resonance (Q).</li>
+<li><b>Grab the white curve anywhere</b> and drag up or down: a free band appears right there and follows the mouse.</li>
+<li><b>Several bands selected:</b> their gains scale together, so a +6 dB band moves twice as far as a +3 dB one.</li>
 <li><b>Shift-drag:</b> fine adjustment.</li>
 <li><b>Option/Alt-drag:</b> one axis only (frequency or gain), whichever way you move first.</li>
 <li><b>Cmd/Ctrl + drag up or down:</b> Q (up = narrower, down = wider).</li>
 <li><b>Drag the two small width dots beside a selected bell:</b> set its width directly.</li>
 <li>You can press or release Shift and Cmd/Ctrl during a drag; the point continues smoothly.</li>
 </ul>
-<p><b>Scrolling over a point</b></p>
+<p><b>Scrolling over a band (its point, its shaded area, or while dragging it)</b></p>
 <ul>
 <li><b>Scroll:</b> Q. On a cut: the slope (12, 24, 36, 48 dB/oct).</li>
 <li><b>Cmd/Ctrl + scroll:</b> gain.</li>
@@ -67,9 +69,9 @@ main a{color:var(--cyan)}</style></head><body>
 <li><b>Option/Alt-click a point:</b> switch the band on or off.</li>
 <li><b>Cmd/Ctrl + Option/Alt-click:</b> Low or High band: Cut or Shelf.</li>
 <li><b>Option/Alt + Shift-click:</b> next cut slope.</li>
-<li><b>Double-click a point:</b> type its values. Tab steps through Frequency, Gain and Q; Return confirms, Esc cancels. Frequencies can be typed as 2.5k.</li>
-<li>Click an empty spot with nothing selected (or double-click / Cmd-Ctrl-click it anytime): brings a free band there. Click an empty spot while bands are selected: deselect.</li>
-<li><b>Right-click a point:</b> band menu (On, Cut or Shelf, slope, Type values, Reset band). Right-click an empty spot: select all, all bands off, reset all bands.</li>
+<li><b>Double-click a point:</b> type its values. Tab steps through Frequency, Gain and Q; Return confirms, Esc cancels. Frequencies can be typed as 2.5k or as a note: A4, C#2, C#2+13 (cents).</li>
+<li>Click an empty spot with nothing selected (or double-click / Cmd-Ctrl-click it anytime): brings a free band there. At the far left or far right it switches on the Low Cut or High Cut instead. Click an empty spot while bands are selected: deselect.</li>
+<li><b>Right-click a point:</b> band menu (On, Cut or Shelf, slope, Type values, Reset band, Copy band, Paste onto this band). Right-click an empty spot: select all, all bands off, reset all bands, Copy all bands, Paste bands. Copy and paste also work between two Prism windows.</li>
 </ul>
 <h2 id="listening-to-one-band">Listening to one band</h2>
 <ul>
@@ -103,9 +105,18 @@ main a{color:var(--cyan)}</style></head><body>
 <h2 id="general">General</h2>
 <ul>
 <li>Prism opens flat and passes the audio untouched. Reset returns to that state.</li>
-<li>Undo and Redo keep up to 100 steps. Double-click a knob to reset it.</li>
+<li>Undo and Redo keep up to 100 steps.</li>
 <li>Zero latency (unless Linear Phase is on).</li>
 <li>Sessions saved with any earlier version of Prism open exactly as they were saved.</li>
+</ul>
+<h2 id="knobs">Knobs</h2>
+<ul>
+<li>Drag up/down or left/right to turn a knob.</li>
+<li><b>Shift-drag or Shift-scroll:</b> fine control.</li>
+<li><b>Cmd-click (Mac) or Ctrl-click (Windows):</b> back to the default value.</li>
+<li><b>Double-click:</b> type an exact value, then Return (Esc cancels). Units are optional: 1k, 2.5 kHz, A4 (a note), 250 ms, 1.2 s, -3, 50% (halfway).</li>
+<li>Scroll over a knob to turn it.</li>
+<li><b>In Pro Tools</b> the knobs follow Pro Tools' own keys instead: Option/Alt-click resets, Cmd-drag (Mac) or Ctrl-drag (Windows) is fine control.</li>
 </ul>
 <h2 id="licence">Licence</h2>
 <ul>
