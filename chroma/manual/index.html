@@ -25,7 +25,7 @@ b{color:var(--text);font-weight:600}ul{padding-left:20px}li{margin:6px 0}li::mar
 @media (max-width:760px){.wrap{grid-template-columns:1fr;gap:16px}nav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px}}
 main a{color:var(--cyan)}</style></head><body>
 <header><a href="../../"><img src="../../img/logo.svg" alt="">RAZ BURG AUDIOCRAFTS</a><a class="back" href="../../#chroma">Back to Chroma</a></header>
-<div class="wrap"><nav><a href="#quick-start">Quick start</a><a href="#characters">Characters</a><a href="#controls">Controls</a><a href="#key-sidechain">Key (sidechain)</a><a href="#meters">Meters</a><a href="#tips">Tips</a><a href="#licence">Licence</a><a href="#updates">Updates</a></nav><main>
+<div class="wrap"><nav><a href="#quick-start">Quick start</a><a href="#characters">Characters</a><a href="#controls">Controls</a><a href="#working-with-knobs">Working with knobs</a><a href="#key-sidechain">Key (sidechain)</a><a href="#meters">Meters</a><a href="#tips">Tips</a><a href="#licence">Licence</a><a href="#updates">Updates</a></nav><main>
 <img class="shot" src="../../img/chroma.jpg" alt="Chroma plugin window">
 <h1>Chroma User Guide</h1>
 <p>Chroma is a compressor with six characters by Raz Burg AudioCrafts. One knob changes the whole voice of the compressor: how it listens, how hard it bends in, how it lets go and how its saturation sounds. Input drives the signal into a fixed threshold, the way classic hardware works.</p>
@@ -57,6 +57,15 @@ main a{color:var(--cyan)}</style></head><body>
 <li><b>Saturation (Amount):</b> harmonic saturation in the voice of the current character. At 0% it is off. It colors the whole output after the Parallel blend, so it sounds the same at any Parallel setting.</li>
 <li><b>Parallel (Mix):</b> blends the untouched source (0%) with the compressed signal (100%) for parallel compression. It only sets how much compression you hear and does not change the Saturation.</li>
 <li><b>Soft Clip:</b> a soft clipper on the final output that rounds off peaks above about -4 dBFS and keeps them below 0 dBFS.</li>
+</ul>
+<h2 id="working-with-knobs">Working with knobs</h2>
+<ul>
+<li>Drag up/down or left/right to turn a knob.</li>
+<li><b>Shift-drag or Shift-scroll:</b> fine control.</li>
+<li><b>Cmd-click (Mac) or Ctrl-click (Windows):</b> back to the default value.</li>
+<li><b>Double-click:</b> type an exact value, then Return (Esc cancels). Units are optional: 1k, 2.5 kHz, A4 (a note), 250 ms, 1.2 s, -3, 50% (halfway).</li>
+<li>Scroll over a knob to turn it.</li>
+<li><b>In Pro Tools</b> the knobs follow Pro Tools' own keys instead: Option/Alt-click resets, Cmd-drag (Mac) or Ctrl-drag (Windows) is fine control.</li>
 </ul>
 <h2 id="key-sidechain">Key (sidechain)</h2>
 <ul>
