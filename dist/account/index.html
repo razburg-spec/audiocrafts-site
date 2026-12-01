@@ -92,6 +92,8 @@ input:focus{outline:none;border-color:var(--blue)}
 .pro .perks{list-style:none;margin:14px 0 4px;display:grid;gap:7px;font-size:14.5px;color:var(--text)}
 .pro .perks li{position:relative;padding-left:24px}
 .pro .perks li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.pro .trialnote{color:var(--text);background:rgba(255,180,94,.07);border:1px solid rgba(255,180,94,.3);border-radius:10px;padding:10px 14px;margin-top:12px}
+.pro .trialnote b{color:var(--amber)}
 .pro .price{margin-top:12px;font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em}
 .pro .side{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .pro .links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
@@ -142,7 +144,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <div class="aux"><button type="button" class="linkbtn hidden" id="to-forgot">Forgot password?</button><span></span></div>
 <div class="msg" id="auth-msg"></div>
 </form>
-<p class="note">Activate each plugin on up to two computers by signing in once from inside the plugin.</p>
+<p class="note">Activate each plugin on up to two computers by signing in once from inside the plugin. Need help? Visit <a href="/support/">Support</a>.</p>
 </div>
 </section>
 
@@ -183,6 +185,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
 <div class="msg" id="dash-msg" style="margin-bottom:20px"></div>
 <div class="grid" id="products"></div>
 <div class="card prefs"><div class="check" style="margin:0"><input type="checkbox" id="pref-news"><label for="pref-news" style="margin:0"><b style="color:var(--text);font-weight:600">Email updates.</b> Send me news about new plugins, updates and offers. You can turn this off here or with the unsubscribe link in any email.</label></div><div class="msg" id="pref-msg"></div></div>
+<p class="note" style="margin:8px 0 0">Questions about installing, activating or updating? See <a href="/support/">Support</a>.</p>
 <div class="danger"><button class="linkbtn" id="to-delete" style="color:var(--faint)">Delete my account</button></div>
 <div class="card confirm" id="confirm">
 <p>This permanently deletes your account and your plugin library. Your activated computers are deactivated too. Type <b>DELETE</b> to confirm.</p>
@@ -418,11 +421,11 @@ h1{font-weight:700!important;letter-spacing:-.025em}
   async function waitForPro(n) {
     var r = await sb.rpc("my_pro");
     if (r.data === true || n >= 20) { proWaiting = false; if (proSession) loadDashboard(proSession); return; }
-    if (n === 0 && proSession) renderPro(proSession, null);
+    if (n === 0 && proSession) renderPro(proSession, null, true);
     setTimeout(function () { waitForPro(n + 1); }, 3000);
   }
   function fmtDate(d) { return d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : ""; }
-  function renderPro(session, sub) {
+  function renderPro(session, sub, hadSub) {
     proSession = session;
     var box = $("pro");
     if (!proEnabled) { box.classList.add("hidden"); return; }
@@ -437,31 +440,36 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       var line;
       if (sub.scheduled_change === "cancel") line = "Cancelled. Your Pro tools keep working until " + fmtDate(sub.scheduled_change_at || sub.current_period_end) + ".";
       else if (sub.status === "past_due") line = "Your last payment did not go through. Please update your payment method to keep your Pro tools.";
+      else if (sub.status === "trialing") line = "Free trial until " + fmtDate(sub.current_period_end) + ". Your first payment of $4.99 is on that day, unless you cancel before.";
       else line = "Active. Renews on " + fmtDate(sub.current_period_end) + ".";
       var links = [];
       if (sub.update_payment_url) links.push('<a href="' + esc(sub.update_payment_url) + '" target="_blank" rel="noopener">Update payment method</a>');
       if (sub.cancel_url && sub.scheduled_change !== "cancel") links.push('<a href="' + esc(sub.cancel_url) + '" target="_blank" rel="noopener">Cancel subscription</a>');
       box.innerHTML = title + '<p>' + esc(line) + ' Gravity, Vertex, Shear and every future Pro tool are included, with support, updates and new versions for macOS and Windows. Each plugin runs on up to two computers.</p>' +
         (sub.environment === "sandbox" ? '<p class="price">Test subscription (sandbox)</p>' : '') + '</div>' +
-        '<div class="side"><span class="status on">' + (sub.status === "past_due" ? "Payment due" : "Subscribed") + '</span>' + (links.length ? '<div class="links">' + links.join("") + '</div>' : '') + '</div>';
+        '<div class="side"><span class="status on">' + (sub.status === "past_due" ? "Payment due" : sub.status === "trialing" ? "Free trial" : "Subscribed") + '</span>' + (links.length ? '<div class="links">' + links.join("") + '</div>' : '') + '</div>';
       return;
     }
+    // One free trial per account: anyone who has had a subscription before pays from day one.
+    var trial = !!pcfg.priceIdTrial && !hadSub;
     box.innerHTML = title + '<p>Gravity, Vertex and Shear, plus every Pro tool we release later, for one fixed monthly price.</p>' +
       '<ul class="perks">' +
-      '<li>Every future Pro tool joins your library at no extra cost</li>' +
+      '<li>Every paid plugin and pack beyond the free First Partner Pack, in one subscription</li>' +
+      '<li>Every future tool joins your library at no extra cost</li>' +
       '<li>Ongoing updates and new versions for macOS and Windows</li>' +
       '<li>Support and customer service whenever you need help</li>' +
       '<li>Full compatibility as your DAW and operating system change</li>' +
       '</ul>' +
       '<p>Unlike a one-time purchase, a subscription keeps you current. New tools arrive as they are released, and updates and support stay available, so you can keep working with our plugins without interruption. Cancel any time. Each plugin runs on up to two computers.</p>' +
-      '<div class="price">$4.99 / month' + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div></div>' +
-      '<div class="side"><button class="btn primary small" id="pro-go">Subscribe</button></div><div class="msg" id="pro-msg"></div>';
+      (trial ? '<p class="trialnote"><b>Try it free for 14 days.</b> Enter a payment method to start your trial. You are not charged today: your first payment of $4.99 is on day 15, and then every month. Cancel any time before the trial ends and you pay nothing.</p>' : '') +
+      '<div class="price">' + (trial ? '14 days free, then $4.99 / month' : '$4.99 / month') + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div></div>' +
+      '<div class="side"><button class="btn primary small" id="pro-go">' + (trial ? 'Start 14-day free trial' : 'Subscribe') + '</button></div><div class="msg" id="pro-msg"></div>';
     $("pro-go").addEventListener("click", async function () {
       var b = this; b.disabled = true;
       try {
         var P = await loadPaddle();
         P.Checkout.open({
-          items: [{ priceId: pcfg.priceId, quantity: 1 }],
+          items: [{ priceId: trial ? pcfg.priceIdTrial : pcfg.priceId, quantity: 1 }],
           customer: { email: session.user.email },
           customData: { user_id: session.user.id },
           settings: { displayMode: "overlay", theme: "dark", allowLogout: false }
@@ -502,7 +510,9 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     renderActivationRequest(session, names, pcs);
     var subs = (res[4] && res[4].data) || [];
     var liveSub = subs.filter(function (x) { return ["active", "trialing", "past_due"].indexOf(x.status) >= 0; })[0] || null;
-    renderPro(session, liveSub);
+    var envName = pcfg.environment === "sandbox" ? "sandbox" : "live";
+    var hadSub = subs.some(function (x) { return x.environment === envName; });
+    renderPro(session, liveSub, hadSub);
 
     // Standalone free tools (Convert) are listed apart from the plugins.
     var TOOLS = { convert: true };
