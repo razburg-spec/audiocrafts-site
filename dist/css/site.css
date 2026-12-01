@@ -166,6 +166,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-
 .crumbs{font-size:14px;color:var(--faint);margin-bottom:28px}
 .crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--text)}
 .phero .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.tm{font-size:.28em;font-weight:500;vertical-align:super;letter-spacing:0;margin-left:.06em;line-height:0}
 .phero h1{font-size:clamp(64px,10vw,148px);letter-spacing:-.045em;line-height:.92;margin-top:18px}
 .phero .tag{font:600 clamp(22px,2.4vw,30px)/1.25 var(--display);letter-spacing:-.02em;margin-bottom:14px}
 .phero .right p{color:var(--muted)}
