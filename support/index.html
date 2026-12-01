@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Raz Burg AudioCrafts</title>
+<meta name="description" content="Answers to common questions about installing, activating and updating Raz Burg AudioCrafts plugins, and a form to contact support.">
+<link rel="canonical" href="https://audiocrafts.razburg.com/support/">
+<meta property="og:url" content="https://audiocrafts.razburg.com/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raz Burg AudioCrafts">
+<meta property="og:image" content="https://audiocrafts.razburg.com/img/lumen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E13">
+<meta property="og:title" content="Support · Raz Burg AudioCrafts">
+<meta property="og:description" content="Answers to common questions about installing, activating and updating Raz Burg AudioCrafts plugins, and a form to contact support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%231A4FC4'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='28' transform='rotate(135 256 256)'%3E%3Ccircle cx='256' cy='256' r='178' stroke='%23fff' stroke-dasharray='839 280'/%3E%3Ccircle cx='256' cy='256' r='124' stroke='%238DDCFF' stroke-dasharray='545 234'/%3E%3Ccircle cx='256' cy='256' r='70' stroke='%236F9CFF' stroke-dasharray='290 150'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='22' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261201tm">
+<style>:root{--accent:var(--blue)}
+.sup{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.toc a{padding:7px 0 7px 16px;margin-left:-1px;border-left:1px solid transparent;color:var(--muted);font-size:15px}
+.toc a:hover{color:var(--text);border-left-color:var(--muted)}
+.toc a.go{color:var(--accent);font-weight:600;margin-top:10px}
+.faq{max-width:820px;min-width:0}
+.faq h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;margin:56px 0 14px;scroll-margin-top:96px}
+.faq h2:first-child{margin-top:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:600 17px/1.4 var(--display);color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq summary:hover{color:var(--accent)}
+.faq .a{padding:0 0 22px;color:var(--muted);font-size:16px;line-height:1.7}
+.faq .a p+p,.faq .a ol+p,.faq .a .tbl+p{margin-top:12px}
+.faq .a ol{padding-left:22px}
+.faq .a li{margin:4px 0}
+.faq .a b{color:var(--text);font-weight:600}
+.faq .a a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.faq .a a:hover{text-decoration-color:var(--accent)}
+.faq code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--text);overflow-wrap:anywhere}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--text);font-weight:600}
+.tbl td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+.cbox{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);border:1px solid var(--line2);border-radius:16px;background:linear-gradient(160deg,var(--surface),var(--bg2));padding:clamp(28px,5vw,64px);scroll-margin-top:80px}
+.cbox h2{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.03em;margin:14px 0 16px}
+.cbox .intro p{color:var(--muted);line-height:1.65}
+.cbox .tip{margin-top:16px;font-size:14px;color:var(--faint)!important}
+#cf label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 6px}
+#cf .row2 label{margin-top:0}
+#cf .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+#cf .row2+label{margin-top:0}
+#cf input,#cf select,#cf textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:6px;color:var(--text);font:15px/1.4 var(--body);padding:11px 12px}
+#cf textarea{resize:vertical;min-height:150px}
+#cf input:focus,#cf select:focus,#cf textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+#cf .req{color:var(--blue)}
+#cf .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#cf .fine{font-size:13px;color:var(--faint);margin:14px 0 18px}
+#cf .fine a{color:var(--muted);text-decoration:underline}
+#cf button[disabled]{opacity:.6;cursor:default}
+.cmsg{margin-top:16px;font-size:15px;line-height:1.5}
+.cmsg.ok{color:var(--green)}.cmsg.err{color:var(--amber)}
+@media (max-width:900px){.sup{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:8px;border:0}.toc a{border:1px solid var(--line2);border-radius:999px;padding:6px 14px;margin:0;font-size:14px}.toc a.go{margin-top:0}.cbox{grid-template-columns:1fr}}
+@media (max-width:560px){#cf .row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<details class="annc" id="peek">
+<summary><div class="wrap"><img class="th" src="/img/pro-vu-thumb.jpg" alt="" width="54" height="41"><span class="new">New</span><span class="msg"><b>Pro Partner Pack</b><span class="dim"> · Gravity, Vertex and Shear are coming soon</span></span><span class="go">Take a peek <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div></summary>
+<div class="annc-panel"><div class="wrap">
+<img class="vu" src="/img/pro-vu.jpg" alt="Close-up of the Gravity VU meter with the Raz Burg AudioCrafts signature" width="1260" height="958" loading="lazy">
+<div class="txt">
+<div class="eyebrow">Pro Partner Pack · Coming soon</div>
+<p class="h">The last mile of the mix.</p>
+<p>A bus compressor, a mastering limiter and a clipper, built to work as one chain. Each installs on its own or runs together in one rack.</p>
+<ul><li><b>Gravity</b>Stereo bus compressor</li><li><b>Vertex</b>Mastering limiter</li><li><b>Shear</b>Clipper</li></ul>
+<p class="price">One subscription, <b>$4.99 a month</b>, with everything that keeps your tools at their best: every Pro tool we release in the future, ongoing updates and new versions for macOS and Windows, and personal support whenever you need it.</p>
+<p>A one-time purchase stops at the version you bought. A subscription moves with you, so your plugins stay current and fully compatible as your DAW and operating system evolve, and you can simply keep working.</p>
+<p class="meta">AAX, AU, VST3 · macOS and Windows</p>
+<a class="textlink" href="/rack/">Meet Pro Partner Rack, all three in one chain <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><br>
+<a class="textlink" href="/account/">Create a free account to be first in line <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div>
+</div></div>
+</details>
+<header class="topbar">
+<div class="wrap">
+<a class="logo" href="/" aria-label="Raz Burg AudioCrafts home"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A63E0"/><stop offset=".55" stop-color="#1A4FC4"/><stop offset="1" stop-color="#11287A"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#lt)"/><rect width="512" height="512" rx="118" fill="url(#ls)"/><g fill="none" stroke-linecap="round" stroke-width="28" transform="rotate(135 256 256)"><circle cx="256" cy="256" r="178" stroke="#fff" stroke-dasharray="839 280"/><circle cx="256" cy="256" r="124" stroke="#8DDCFF" stroke-dasharray="545 234"/><circle cx="256" cy="256" r="70" stroke="#6F9CFF" stroke-dasharray="290 150"/></g><circle cx="256" cy="256" r="22" fill="#fff"/></svg><span class="wm">Raz Burg<small>AudioCrafts</small></span></a>
+<nav class="menu" aria-label="Main">
+<div class="dd">
+<button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Our Plugins <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+<div class="dd-panel">
+<div class="dd-col">
+<div class="dd-h">First Partner Pack <span class="tagfree">Free</span></div>
+<a href="/chroma/"><b>Chroma</b><span>Multi-character compressor</span></a>
+<a href="/prism/"><b>Prism</b><span>Multi-character EQ</span></a>
+<a href="/lumen/"><b>Lumen</b><span>Reverb · Delay · Shimmer</span></a>
+</div>
+<div class="dd-col pro">
+<div class="dd-h">Pro Partner Pack <span class="soon">Soon</span></div>
+<a href="#peek" data-peek><b>Gravity</b><span>Stereo bus compressor</span></a>
+<a href="#peek" data-peek><b>Vertex</b><span>Mastering limiter</span></a>
+<a href="#peek" data-peek><b>Shear</b><span>Clipper</span></a>
+<a href="/rack/" class="rackl"><b>Pro Partner Rack</b><span>All of them in one chain</span></a>
+</div>
+<div class="dd-col">
+<div class="dd-h">Free Audio Tools</div>
+<a href="/convert/"><b>Convert</b><span>Media converter app</span></a>
+</div>
+</div>
+</div>
+<span class="sep"></span>
+<a href="/about/">About</a>
+<a href="/#how">Licensing</a>
+<a href="/support/" aria-current="page">Support</a>
+<a href="/account/" id="acct-link" class="acct">Sign in</a>
+</nav>
+<button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div>
+</header>
+<main>
+<section class="phero">
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / Support</div>
+<div class="top">
+<div><div class="eyebrow">Support</div><h1>Help</h1></div>
+<div class="right">
+<p class="tag">Answers first. A real person when you need one.</p>
+<p>Most questions about installing, activating and updating our plugins are answered below. If yours is not, write to us and we will get back to you.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:clamp(24px,4vw,48px)">
+<div class="wrap sup">
+<nav class="toc" aria-label="Support topics">
+<a href="#install">Installing</a>
+<a href="#activation">Activation and account</a>
+<a href="#updates">Updates and the plugin window</a>
+<a href="#trouble">Troubleshooting</a>
+<a href="#pro">Pro Partner Pack</a>
+<a href="#convert">Convert</a>
+<a href="#contact" class="go">Contact support</a>
+</nav>
+<div class="faq">
+
+<h2 id="install">Installing</h2>
+<details><summary>Which formats and systems are supported?</summary><div class="a">
+<p>Chroma, Prism and Lumen run on <b>macOS</b> as AAX (Pro Tools), AU (Logic Pro and other AU hosts) and VST3, and on <b>Windows</b> (64-bit) as AAX and VST3. The Mac versions are native on both Apple Silicon and Intel, so no Rosetta is needed.</p>
+</div></details>
+<details><summary>How do I install on a Mac?</summary><div class="a">
+<ol><li>Sign in at <a href="/account/">My plugins</a> and add the plugin to your library.</li>
+<li>Download the Mac installer (<code>.pkg</code>) and double-click it.</li>
+<li>Follow the steps. The installer is signed and notarized, and puts the AAX, AU and VST3 versions in the standard folders.</li>
+<li>Restart your DAW if it was open.</li></ol>
+</div></details>
+<details><summary>How do I install on Windows?</summary><div class="a">
+<ol><li>Sign in at <a href="/account/">My plugins</a> and add the plugin to your library.</li>
+<li>Download the Windows installer (<code>Setup.exe</code>) and run it.</li>
+<li>Choose the formats you need (VST3, AAX or both) and finish the setup.</li>
+<li>Restart your DAW if it was open.</li></ol>
+<p>If Windows shows <i>&ldquo;Windows protected your PC&rdquo;</i>, click <b>More info</b> and then <b>Run anyway</b>. This SmartScreen notice appears for software from small independent developers and does not mean anything is wrong with the file.</p>
+</div></details>
+<details><summary>Where are the plugin files installed?</summary><div class="a">
+<div class="tbl"><table>
+<tr><th></th><th>macOS</th><th>Windows</th></tr>
+<tr><td>AAX</td><td><code>/Library/Application Support/Avid/Audio/Plug-Ins</code></td><td><code>C:\Program Files\Common Files\Avid\Audio\Plug-Ins</code></td></tr>
+<tr><td>AU</td><td><code>/Library/Audio/Plug-Ins/Components</code></td><td>Not used on Windows</td></tr>
+<tr><td>VST3</td><td><code>/Library/Audio/Plug-Ins/VST3</code></td><td><code>C:\Program Files\Common Files\VST3</code></td></tr>
+</table></div>
+<p>Your activation and plugin settings are stored in <code>~/Library/Application Support/Raz Burg AudioCrafts</code> on a Mac and <code>%APPDATA%\Raz Burg AudioCrafts</code> on Windows.</p>
+</div></details>
+<details><summary>How do I uninstall a plugin?</summary><div class="a">
+<p><b>Mac:</b> delete the plugin&rsquo;s <code>.aaxplugin</code>, <code>.component</code> and <code>.vst3</code> from the folders above. <b>Windows:</b> open <i>Settings &rsaquo; Apps</i>, find the plugin and click Uninstall. To free its activation for another computer, also remove the computer in <a href="/account/">My plugins</a>.</p>
+</div></details>
+
+<h2 id="activation">Activation and account</h2>
+<details><summary>Are the plugins really free?</summary><div class="a">
+<p>Yes. Chroma, Prism and Lumen, the First Partner Pack, are free for everyone with a free account. There are no licence keys and no extra hardware or licence manager to install: you activate with the same account you use on this site.</p>
+</div></details>
+<details><summary>How do I activate a plugin?</summary><div class="a">
+<ol><li>Insert the plugin in your DAW and click <b>Activate</b>.</li>
+<li>Your browser opens <a href="/account/">My plugins</a>. Sign in if asked.</li>
+<li>Confirm that you want to activate this computer.</li>
+<li>Go back to your DAW. The plugin unlocks by itself within a few seconds.</li></ol>
+<p>Until it is activated, the plugin works but drops out briefly every 40 seconds.</p>
+</div></details>
+<details><summary>On how many computers can I use a plugin?</summary><div class="a">
+<p>Each plugin can be active on up to <b>two computers</b> at the same time, for example a studio machine and a laptop. Each plugin counts separately.</p>
+</div></details>
+<details><summary>I have a new computer, or I reached the two-computer limit. What do I do?</summary><div class="a">
+<p>Open <a href="/account/">My plugins</a>, find the plugin, and remove the computer you no longer use. Then click Activate in the plugin on the new computer. You can move an activation this way as often as you need.</p>
+</div></details>
+<details><summary>Do I need to be online to use the plugins?</summary><div class="a">
+<p>Only to activate. After that the plugin quietly checks in about once a week when you are online, and keeps working offline for up to 60 days (30 days for Pro Partner Pack tools), which covers sessions on the road or on a studio computer that is kept off the internet.</p>
+</div></details>
+<details><summary>I didn&rsquo;t receive the confirmation or password reset email.</summary><div class="a">
+<p>Give it a few minutes, then check your spam, junk and Promotions folders. Make sure you typed the address correctly. To reset a password, click <b>Forgot password?</b> on the <a href="/account/">sign-in page</a>. If nothing arrives, <a href="#contact">contact us</a> with the address you signed up with.</p>
+</div></details>
+<details><summary>How do I delete my account?</summary><div class="a">
+<p>Sign in to <a href="/account/">My plugins</a> and click <b>Delete my account</b> at the bottom of the page. This removes your account and library and deactivates your computers. It cannot be undone.</p>
+</div></details>
+
+<h2 id="updates">Updates and the plugin window</h2>
+<details><summary>How do I know when an update is available?</summary><div class="a">
+<p>The version you are running is shown in the bottom-left corner of each plugin. When a newer version is out, a small notice appears in the bottom-right corner with a <b>Download</b> button that takes you to the new installer. Click &times; to hide the notice until the next release. You will also find the latest version in <a href="/account/">My plugins</a>.</p>
+</div></details>
+<details><summary>How do I update? Will my sessions still open?</summary><div class="a">
+<p>Close your DAW and run the new installer over the old version. There is no need to uninstall first, and your activation, settings and presets are kept. Every update is fully backward compatible: sessions saved with an older version open with exactly the same settings in the new one.</p>
+</div></details>
+<details><summary>Can I make the plugin window bigger or smaller?</summary><div class="a">
+<p>Yes. Drag the corner of the plugin window to resize it. The plugin remembers the size you choose and opens at that size next time, in every session.</p>
+</div></details>
+<details><summary>Is there a user guide?</summary><div class="a">
+<p>Each plugin has a full guide: <a href="/chroma/manual/">Chroma</a>, <a href="/prism/manual/">Prism</a> and <a href="/lumen/manual/">Lumen</a>.</p>
+</div></details>
+
+<h2 id="trouble">Troubleshooting</h2>
+<details><summary>Pro Tools doesn&rsquo;t show the plugin.</summary><div class="a">
+<ol><li>Pro Tools only loads AAX plugins. On Windows, make sure the AAX option was selected in the installer, or run the installer again and select it.</li>
+<li>Check that the <code>.aaxplugin</code> is in the AAX folder listed under <a href="#install">Installing</a>, and not in a folder named <i>Plug-Ins (Unused)</i>.</li>
+<li>Quit Pro Tools completely and open it again. Pro Tools scans for new plugins only at launch.</li>
+<li>Look in the plugin categories: Chroma is under <b>Dynamics</b>, Prism under <b>EQ</b> and Lumen under <b>Reverb</b>.</li>
+<li>Make sure you are running a recent, supported version of Pro Tools.</li></ol>
+<p>Still missing? <a href="#contact">Write to us</a> with your Pro Tools version and operating system.</p>
+</div></details>
+<details><summary>Logic Pro or another AU host doesn&rsquo;t show the plugin.</summary><div class="a">
+<p>Open Logic&rsquo;s <i>Plug-in Manager</i>, find Raz Burg AudioCrafts, and click <b>Reset &amp; Rescan Selection</b>. If the plugin was marked as failed, rescanning usually fixes it after an update. Then restart Logic.</p>
+</div></details>
+<details><summary>My VST3 host doesn&rsquo;t show the plugin.</summary><div class="a">
+<p>Check that the <code>.vst3</code> is in the VST3 folder listed under <a href="#install">Installing</a>, then rescan plugins in your DAW&rsquo;s plugin manager (or restart it). If your host lists blocked or ignored plugins, look for the plugin there and re-enable it.</p>
+</div></details>
+<details><summary>I clicked Activate but the plugin is still not activated.</summary><div class="a">
+<p>Make sure you confirmed the activation on the page that opened, while signed in to the same account that has the plugin in its library. If the page said the plugin is already active on two computers, remove one in <a href="/account/">My plugins</a> and click Activate again. A firewall or a computer without internet access can also block activation; it only needs a connection for those few seconds.</p>
+</div></details>
+<details><summary>I found a bug.</summary><div class="a">
+<p>Thank you for telling us. <a href="#contact">Send a report</a> with the plugin and its version (bottom-left in the plugin), your DAW and its version, your operating system, and the steps that lead to the problem. A short screen recording helps a lot; you can include a link to it.</p>
+</div></details>
+
+<h2 id="pro">Pro Partner Pack</h2>
+<details><summary>What is the Pro Partner Pack?</summary><div class="a">
+<p>A subscription to our professional tools: Gravity (stereo bus compressor), Vertex (mastering limiter) and Shear (clipper), plus every Pro tool we release later, at one fixed price of <b>$4.99 a month</b>. It is coming soon. <a href="/account/">Create a free account</a> to be the first to know.</p>
+</div></details>
+<details><summary>How does billing work?</summary><div class="a">
+<p>Payments are handled by <b>Paddle</b>, our online reseller and merchant of record. Paddle processes your card or other payment method, adds the correct sales tax or VAT for your country, and sends your receipts. The charge on your statement may mention Paddle.</p>
+</div></details>
+<details><summary>How do I cancel or update my payment method?</summary><div class="a">
+<p>Sign in to <a href="/account/">My plugins</a>. The Pro Partner Pack box has links to update your payment method or cancel. After you cancel, your Pro tools keep working until the end of the period you already paid for. Pro tools work, and are supported, only while the subscription is active (see the <a href="/terms/">Terms of Use</a>).</p>
+</div></details>
+<details><summary>My payment failed.</summary><div class="a">
+<p>Use <b>Update payment method</b> in <a href="/account/">My plugins</a> and the subscription continues. If it keeps failing, <a href="#contact">contact us</a>.</p>
+</div></details>
+
+<h2 id="convert">Convert</h2>
+<details><summary>What is Convert, and is it part of a pack?</summary><div class="a">
+<p>Convert is a separate free media converter app that runs on its own, outside your DAW. It is not a plugin and not part of any pack. It needs no activation; you only need a free account to download it from <a href="/convert/">the Convert page</a>. It runs on macOS 11 or later (Apple Silicon) and on Windows 10 and 11 (64-bit).</p>
+</div></details>
+
+</div>
+</div>
+</section>
+
+<section class="sec contact" id="contact" style="padding-top:0">
+<div class="wrap">
+<div class="cbox">
+<div class="intro">
+<div class="eyebrow">Contact support</div>
+<h2>Still need help?</h2>
+<p>Send us a message and we will reply by email as soon as we can.</p>
+<p class="tip">To help us help you, include the plugin version (bottom-left in the plugin), your DAW and operating system.</p>
+</div>
+<form id="cf" novalidate>
+<div class="row2">
+<div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" maxlength="80"></div>
+<div><label for="cf-email">Email <span class="req">*</span></label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+</div>
+<div class="row2">
+<div><label for="cf-topic">Topic</label><select id="cf-topic" name="topic">
+<option value="install">Installation</option>
+<option value="activation">Activation and account</option>
+<option value="daw">DAW or plugin problem</option>
+<option value="bug">Bug report</option>
+<option value="subscription">Pro Partner Pack subscription</option>
+<option value="idea">Feature idea or feedback</option>
+<option value="other">Other</option>
+</select></div>
+<div><label for="cf-product">Product</label><select id="cf-product" name="product">
+<option>General</option><option>Chroma</option><option>Prism</option><option>Lumen</option><option>Convert</option><option>Pro Partner Pack</option>
+</select></div>
+</div>
+<label for="cf-system">Operating system, DAW and plugin version</label>
+<input id="cf-system" name="system" maxlength="160" placeholder="e.g. macOS 15, Pro Tools 2025.6, Chroma 0.1.9">
+<label for="cf-subject">Subject</label>
+<input id="cf-subject" name="subject" maxlength="120">
+<label for="cf-message">Message <span class="req">*</span></label>
+<textarea id="cf-message" name="message" rows="7" maxlength="6000" required></textarea>
+<div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="fine">We use your email only to answer you. See our <a href="/privacy/">Privacy Policy</a>.</p>
+<button class="btn btn-primary" type="submit" id="cf-send">Send message <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+<div class="cmsg" id="cf-msg" role="status" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot" id="support" style="margin-top:0">
+<div class="wrap">
+<div class="cols">
+<div>
+<a class="logo" href="/"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A63E0"/><stop offset=".55" stop-color="#1A4FC4"/><stop offset="1" stop-color="#11287A"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#lt)"/><rect width="512" height="512" rx="118" fill="url(#ls)"/><g fill="none" stroke-linecap="round" stroke-width="28" transform="rotate(135 256 256)"><circle cx="256" cy="256" r="178" stroke="#fff" stroke-dasharray="839 280"/><circle cx="256" cy="256" r="124" stroke="#8DDCFF" stroke-dasharray="545 234"/><circle cx="256" cy="256" r="70" stroke="#6F9CFF" stroke-dasharray="290 150"/></g><circle cx="256" cy="256" r="22" fill="#fff"/></svg><span class="wm">Raz Burg<small>AudioCrafts</small></span></a>
+<p class="blurb">Studio-grade audio plugins and tools by Raz Burg. The First Partner Pack is free with an account.</p>
+</div>
+<div><h4>Plugins</h4><ul><li><a href="/chroma/">Chroma</a></li><li><a href="/prism/">Prism</a></li><li><a href="/lumen/">Lumen</a></li></ul><h4>Free tools</h4><ul><li><a href="/convert/">Convert</a></li></ul></div>
+<div><h4>Support</h4><ul><li><a href="/support/">Help and contact</a></li><li><a href="/chroma/manual/">Chroma user guide</a></li><li><a href="/prism/manual/">Prism user guide</a></li><li><a href="/lumen/manual/">Lumen user guide</a></li><li><a href="/account/">My plugins</a></li><li><a href="/about/">About Raz Burg</a></li><li><a href="/press/">Press kit</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="/terms/">Terms of Use</a></li><li><a href="/privacy/">Privacy Policy</a></li></ul></div>
+</div>
+<div class="legal">
+<span>© 2026 Raz Burg AudioCrafts. All rights reserved.</span>
+<span>Raz Burg AudioCrafts™, the AudioCrafts logo, Chroma™, Lumen™, Convert™, First Partner Pack™, Pro Partner Pack™ and Pro Partner Rack™ are trademarks of Raz Burg. Pro Tools and AAX are trademarks of Avid Technology. VST is a trademark of Steinberg Media Technologies. Logic is a trademark of Apple Inc. All other trademarks belong to their owners.</span>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var f = document.getElementById("cf"), out = document.getElementById("cf-msg"), btn = document.getElementById("cf-send");
+  var t0 = Date.now();
+  function say(text, ok) { out.textContent = text; out.className = "cmsg " + (ok ? "ok" : "err"); }
+  f.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(f));
+    d.t = t0;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.email || "").trim())) { say("Please enter a valid email address so we can reply."); f.email.focus(); return; }
+    if ((d.message || "").trim().length < 10) { say("Please tell us a little more in the message."); f.message.focus(); return; }
+    btn.disabled = true; say("Sending…", true);
+    try {
+      var r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      var j = await r.json().catch(function () { return {}; });
+      if (r.ok && j.ok) {
+        f.reset();
+        say("Thank you. Your message is on its way, and we will reply to " + d.email.trim() + ".", true);
+        return;
+      }
+      say("Sorry, the message could not be sent. Please try again in a moment, or email audiocrafts@razburg.com.");
+    } catch (err) {
+      say("Sorry, the message could not be sent. Please check your connection and try again, or email audiocrafts@razburg.com.");
+    }
+    btn.disabled = false;
+  });
+  // Pre-select a product from links like /support/?product=Lumen#contact
+  var p = new URLSearchParams(location.search).get("product");
+  if (p) Array.prototype.forEach.call(f.product.options, function (o) { if (o.value.toLowerCase() === p.toLowerCase()) f.product.value = o.value; });
+})();
+</script>
+<script src="/js/nav.js?v=20261130a"></script>
+<script src="/js/hit.js" defer></script>
+</body>
+</html>
