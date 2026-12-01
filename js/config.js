@@ -13,7 +13,7 @@ window.RBA_CONFIG = {
     environment: "sandbox",
     clientToken: "test_038efef6407aa4186ff3d409024",
     priceId: "pri_01m8m7vr7v1n4qg16x9enyhyvw",
-    priceIdTrial: ""
+    priceIdTrial: "pri_01m8sbfmfga4pp7r6hf1wrk3da"
   } : {
     environment: "production",
     clientToken: "",
