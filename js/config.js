@@ -6,14 +6,18 @@ window.RBA_CONFIG = {
   // Paddle Billing for the Pro Partner Pack subscription. Client-side tokens are
   // public by design (they can only open checkout). Preview deploys
   // (*.rbaudiocrafts.pages.dev) use the sandbox; the live site uses the live account.
-  // An empty clientToken or priceId hides the subscription box.
+  // An empty clientToken or priceId hides the subscription box. priceIdTrial is the same
+  // $4.99/month price with a 14-day trial (card required); accounts that have had a
+  // subscription before get priceId (no trial). Empty priceIdTrial = no trial offered.
   paddle: /\.rbaudiocrafts\.pages\.dev$/.test(location.hostname) ? {
     environment: "sandbox",
     clientToken: "test_038efef6407aa4186ff3d409024",
-    priceId: "pri_01m8m7vr7v1n4qg16x9enyhyvw"
+    priceId: "pri_01m8m7vr7v1n4qg16x9enyhyvw",
+    priceIdTrial: ""
   } : {
     environment: "production",
     clientToken: "",
-    priceId: ""
+    priceId: "",
+    priceIdTrial: ""
   }
 };
