@@ -84,6 +84,32 @@
     });
   }
 
+  // Launch countdown in the announcement bar (Pro Partner Pack + subscription).
+  // Shows only the time left; after launch it is simply not shown.
+  (function () {
+    var LAUNCH = Date.UTC(2026, 11, 15, 12, 0, 0);
+    var bar = document.querySelector("#peek summary .wrap");
+    if (!bar || Date.now() >= LAUNCH) return;
+    var el = document.createElement("span");
+    el.className = "cd";
+    el.setAttribute("role", "timer");
+    var go = bar.querySelector(".go");
+    bar.insertBefore(el, go || null);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function seg(v, u) { return '<span class="n">' + v + '</span><span class="u">' + u + '</span>'; }
+    var t;
+    function tick() {
+      var left = Math.floor((LAUNCH - Date.now()) / 1000);
+      if (left <= 0) { clearInterval(t); el.remove(); return; }
+      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
+          m = Math.floor(left % 3600 / 60), s = left % 60;
+      el.innerHTML = '<span class="l">Launch in</span>' + (d ? seg(d, "d") : "") + seg(pad(h), "h") + seg(pad(m), "m") + seg(pad(s), "s");
+      el.setAttribute("aria-label", "Launch in " + d + " days " + h + " hours " + m + " minutes");
+    }
+    tick();
+    t = setInterval(tick, 1000);
+  })();
+
   var items = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) {
     for (var j = 0; j < items.length; j++) items[j].classList.add("in");
