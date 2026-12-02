@@ -219,11 +219,18 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-
 .annc .go svg{width:14px;height:14px;transition:transform .2s}
 .annc[open] .go svg{transform:rotate(180deg)}
 .annc summary:hover .go{text-decoration:underline;text-underline-offset:3px}
-.annc .cd{display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px;border:1px solid rgba(255,180,94,.22);border-radius:999px;background:rgba(255,180,94,.06);font-variant-numeric:tabular-nums;white-space:nowrap}
-.annc .cd .l{font:700 9.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#C9A27A;margin-right:6px;align-self:center}
-.annc .cd .n{font-weight:600;color:var(--text)}
-.annc .cd .u{font-size:11px;color:var(--amber);margin-right:5px}
-.annc .cd .u:last-child{margin-right:0}
+.annc .cd{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.annc .cd .l{font:700 9.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#C9A27A;margin-right:5px}
+.annc .cd .grp{display:inline-flex;align-items:flex-end;gap:3px}
+.annc .cd .digs{display:inline-flex;gap:2px}
+.annc .cd .tile{position:relative;display:inline-grid;place-items:center;width:17px;height:25px;border-radius:4px;font:700 15px/1 var(--display);color:#FFD9A6;text-shadow:0 0 6px rgba(255,180,94,.85),0 0 14px rgba(255,150,60,.45);background:linear-gradient(180deg,#2A2015 0%,#17120C 49%,#0D0A07 51%,#1A140D 100%);box-shadow:inset 0 1px 0 rgba(255,220,170,.14),inset 0 -1px 0 rgba(0,0,0,.6),0 0 0 1px rgba(255,180,94,.28),0 0 12px rgba(255,170,80,.22);overflow:hidden}
+.annc .cd .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,230,190,.10),transparent);pointer-events:none}
+.annc .cd .tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65);box-shadow:0 1px 0 rgba(255,200,140,.06)}
+.annc .cd .tile.flip{animation:cdflip .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes cdflip{0%{transform:rotateX(70deg);filter:brightness(1.9)}60%{filter:brightness(1.35)}100%{transform:none;filter:none}}
+.annc .cd .u{font:700 9px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.8;padding-bottom:2px}
+.annc .cd .sep{width:3px;height:3px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber);opacity:.55;margin:0 1px}
+@media (prefers-reduced-motion:reduce){.annc .cd .tile.flip{animation:none}}
 .annc-panel{border-top:1px solid rgba(255,255,255,.05);background:radial-gradient(700px 300px at 30% 50%,rgba(255,180,94,.08),transparent 70%)}
 .annc-panel .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center;padding-top:36px;padding-bottom:40px;max-width:1040px}
 .annc-panel .vu{width:100%;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 50px rgba(255,190,110,.12)}
@@ -270,7 +277,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-
   .dd-panel::before{display:none}
   .menu .dd-panel a{border-bottom:0;padding:8px 10px;font-size:15px}
 }
-@media (max-width:560px){.annc .cd .l{display:none}.annc .go{font-size:0;gap:0;margin-left:0}}
+@media (max-width:560px){.annc .cd .l,.annc .cd .sep{display:none}.annc .cd .tile{width:15px;height:23px;font-size:13.5px}.annc .go{font-size:0;gap:0;margin-left:0}}
 @media (max-width:420px){.annc .th{display:none}.annc .new{display:none}}
 
 /* ---------- Rack page + menu ---------- */
