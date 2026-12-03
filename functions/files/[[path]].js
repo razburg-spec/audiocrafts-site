@@ -9,23 +9,26 @@ const SUPABASE_ANON_KEY = "sb_publishable_2AvUWy3rpblb4qEOgNutVw_4Gfx197l";
 // Old installer paths -> current ones (same list as _redirects, which Cloudflare
 // does not apply to paths handled by a Function).
 const MOVED = {
+  "/files/lumen/Lumen-0.5.1-Windows-Setup.exe": "/files/lumen/Lumen-0.5.4-Windows-Setup.exe",
+  "/files/chroma/Chroma-0.1.8-Windows-Setup.exe": "/files/chroma/Chroma-0.1.10-Windows-Setup.exe",
+  "/files/prism/Prism-1.1.0-Windows-Setup.exe": "/files/prism/Prism-1.1.2-Windows-Setup.exe",
   "/files/lumen/Lumen-0.5.1-mac.pkg": "/files/lumen/Lumen-0.5.2-mac.pkg",
   "/files/chroma/Chroma-0.1.8-mac.pkg": "/files/chroma/Chroma-0.1.9-mac.pkg",
   "/files/prism/Prism-1.1.0-mac.pkg": "/files/prism/Prism-1.1.1-mac.pkg",
   "/files/convert/Convert_0.1.0_aarch64.dmg": "/files/convert/Convert_0.1.1_aarch64.dmg",
   "/files/convert/Convert_0.1.0_x64-setup.exe": "/files/convert/Convert_0.1.1_x64-setup.exe",
-  "/files/lumen/Lumen-0.3.1-Windows-Setup.exe": "/files/lumen/Lumen-0.5.1-Windows-Setup.exe",
-  "/files/lumen/Lumen-0.4.0-Windows-Setup.exe": "/files/lumen/Lumen-0.5.1-Windows-Setup.exe",
-  "/files/chroma/Chroma-0.1.3-Windows-Setup.exe": "/files/chroma/Chroma-0.1.8-Windows-Setup.exe",
-  "/files/chroma/Chroma-0.1.4-Windows-Setup.exe": "/files/chroma/Chroma-0.1.8-Windows-Setup.exe",
+  "/files/lumen/Lumen-0.3.1-Windows-Setup.exe": "/files/lumen/Lumen-0.5.4-Windows-Setup.exe",
+  "/files/lumen/Lumen-0.4.0-Windows-Setup.exe": "/files/lumen/Lumen-0.5.4-Windows-Setup.exe",
+  "/files/chroma/Chroma-0.1.3-Windows-Setup.exe": "/files/chroma/Chroma-0.1.10-Windows-Setup.exe",
+  "/files/chroma/Chroma-0.1.4-Windows-Setup.exe": "/files/chroma/Chroma-0.1.10-Windows-Setup.exe",
   "/files/lumen/Lumen-0.3.1-mac.pkg": "/files/lumen/Lumen-0.5.2-mac.pkg",
   "/files/chroma/Chroma-0.1.3-mac.pkg": "/files/chroma/Chroma-0.1.9-mac.pkg",
   "/files/prism/Prism-1.0.0-mac.pkg": "/files/prism/Prism-1.1.1-mac.pkg",
   "/files/chroma/Chroma-0.1.5-mac.pkg": "/files/chroma/Chroma-0.1.9-mac.pkg",
   "/files/lumen/Lumen-0.4.1-mac.pkg": "/files/lumen/Lumen-0.5.2-mac.pkg",
-  "/files/prism/Prism-1.0.0-Windows-Setup.exe": "/files/prism/Prism-1.1.0-Windows-Setup.exe",
-  "/files/chroma/Chroma-0.1.5-Windows-Setup.exe": "/files/chroma/Chroma-0.1.8-Windows-Setup.exe",
-  "/files/lumen/Lumen-0.4.1-Windows-Setup.exe": "/files/lumen/Lumen-0.5.1-Windows-Setup.exe",
+  "/files/prism/Prism-1.0.0-Windows-Setup.exe": "/files/prism/Prism-1.1.2-Windows-Setup.exe",
+  "/files/chroma/Chroma-0.1.5-Windows-Setup.exe": "/files/chroma/Chroma-0.1.10-Windows-Setup.exe",
+  "/files/lumen/Lumen-0.4.1-Windows-Setup.exe": "/files/lumen/Lumen-0.5.4-Windows-Setup.exe",
 };
 
 // Files over Cloudflare Pages' 25 MiB limit are left out of the build
