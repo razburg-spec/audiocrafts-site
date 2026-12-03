@@ -1,2 +1,2 @@
 3e7043fafc72f369d7b4e78c8508c602088140bed0573bb9cf3a83adca69bb31  Chroma-0.1.9-mac.pkg
-b0d51b6cccb36363e3adcef750df1073d7043a02531774a95b233551af981ba5  Chroma-0.1.8-Windows-Setup.exe
+2d18bef91a4728cd0694fc9fd4c7d1efdea52fbeacbf666eefaf0d789a783ae1  Chroma-0.1.10-Windows-Setup.exe

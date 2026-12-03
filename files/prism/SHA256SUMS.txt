@@ -1,2 +1,2 @@
 f9b1d77cf5aac01acb7498e69c175e0d6d7f713b76e1f71fb9ead5d78d56643d  Prism-1.1.1-mac.pkg
-cb25e17b3e4f25fb3842562917e875897f1914ff21cc983883aca9498e1ffcad  Prism-1.1.0-Windows-Setup.exe
+3bb45bc323fdd39e13aad65174ac7c21fe5637fab3433680773a017c636884de  Prism-1.1.2-Windows-Setup.exe
