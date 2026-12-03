@@ -1,30 +1,30 @@
 {
   "schema": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "products": {
     "chroma": {
       "name": "Chroma",
-      "latest": "0.1.8",
-      "released": "2026-12-01",
+      "latest": "0.1.10",
+      "released": "2026-12-03",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=chroma",
       "notes_url": "https://audiocrafts.razburg.com/chroma/manual/",
-      "notes": "New knob controls: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value (Pro Tools keys inside Pro Tools). Opens large and remembers its size."
+      "notes": "Opens at a comfortable, readable size and remembers the size you set. Knobs: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value."
     },
     "prism": {
       "name": "Prism",
-      "latest": "1.1.0",
-      "released": "2026-12-01",
+      "latest": "1.1.2",
+      "released": "2026-12-03",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=prism",
       "notes_url": "https://audiocrafts.razburg.com/prism/manual/",
-      "notes": "Pro-EQ controls: grab the curve to add a band, wheel over a band for Q, Low/High Cut at the edges, type notes, copy and paste bands. Knobs: Shift for fine, Cmd/Ctrl-click to reset, double-click to type."
+      "notes": "Opens at a comfortable, readable size and remembers the size you set. Pro-EQ controls: grab the curve to add a band, wheel over a band for Q, Low/High Cut at the edges, type notes, copy and paste bands."
     },
     "lumen": {
       "name": "Lumen",
-      "latest": "0.5.1",
-      "released": "2026-12-01",
+      "latest": "0.5.4",
+      "released": "2026-12-03",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=lumen",
       "notes_url": "https://audiocrafts.razburg.com/lumen/manual/",
-      "notes": "Smoother, denser and wider reverb tails. New knob controls: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value. Opens large and remembers its size."
+      "notes": "New live display: the source and the reverb drawn behind the decay curve while audio plays. Opens at a comfortable, readable size and remembers the size you set."
     },
     "convert": {
       "name": "Convert",
