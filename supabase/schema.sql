@@ -523,7 +523,7 @@ where not exists (select 1 from public.downloads d where d.product_slug = 'conve
 -- Plugin installers served through the /files/* gate (one row per file).
 insert into public.downloads (product_slug, platform, formats, version, min_os, public_url, size_bytes, note)
 select * from (values
-  ('lumen',  'windows', 'AAX · VST3', '0.5.4', 'Windows 10/11 · 64-bit', '/files/lumen/Lumen-0.5.4-Windows-Setup.exe',   4757061::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.'),
+  ('lumen',  'windows', 'AAX · VST3', '0.5.5', 'Windows 10/11 · 64-bit', '/files/lumen/Lumen-0.5.5-Windows-Setup.exe',   4756732::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.'),
   ('lumen',  'mac',     'AAX · VST3 · AU', '0.5.4', 'macOS 11+ · Apple Silicon & Intel', '/files/lumen/Lumen-0.5.4-mac.pkg',   10135880::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
   ('chroma', 'mac',     'AAX · VST3 · AU', '0.1.10', 'macOS 11+ · Apple Silicon & Intel', '/files/chroma/Chroma-0.1.10-mac.pkg', 9628215::bigint, 'Signed and notarized by Apple. Installs AAX (Pro Tools), VST3 and AU.'),
   ('chroma', 'windows', 'AAX · VST3', '0.1.10', 'Windows 10/11 · 64-bit', '/files/chroma/Chroma-0.1.10-Windows-Setup.exe', 4696932::bigint, 'Installs AAX (Pro Tools) and VST3. If Windows shows "Windows protected your PC", click More info, then Run anyway.'),
