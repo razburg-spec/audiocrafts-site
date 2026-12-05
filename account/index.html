@@ -445,14 +445,14 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       var links = [];
       if (sub.update_payment_url) links.push('<a href="' + esc(sub.update_payment_url) + '" target="_blank" rel="noopener">Update payment method</a>');
       if (sub.cancel_url && sub.scheduled_change !== "cancel") links.push('<a href="' + esc(sub.cancel_url) + '" target="_blank" rel="noopener">Cancel subscription</a>');
-      box.innerHTML = title + '<p>' + esc(line) + ' Gravity, Vertex, Shear and every future Pro tool are included, with support, updates and new versions for macOS and Windows. Each plugin runs on up to two computers.</p>' +
+      box.innerHTML = title + '<p>' + esc(line) + ' The Master Series (Gravity, Vertex, Shear), the Surgical Series (Velum, Matte) and every future series are included, with support, updates and new versions for macOS and Windows. Each plugin runs on up to two computers.</p>' +
         (sub.environment === "sandbox" ? '<p class="price">Test subscription (sandbox)</p>' : '') + '</div>' +
         '<div class="side"><span class="status on">' + (sub.status === "past_due" ? "Payment due" : sub.status === "trialing" ? "Free trial" : "Subscribed") + '</span>' + (links.length ? '<div class="links">' + links.join("") + '</div>' : '') + '</div>';
       return;
     }
     // One free trial per account: anyone who has had a subscription before pays from day one.
     var trial = !!pcfg.priceIdTrial && !hadSub;
-    box.innerHTML = title + '<p>Gravity, Vertex and Shear, plus every Pro tool we release later, for one fixed monthly price.</p>' +
+    box.innerHTML = title + '<p>Every series in one fixed monthly price: the Master Series (Gravity, Vertex, Shear) now, the Surgical Series (Velum, Matte) in January, and every series we add later.</p>' +
       '<ul class="perks">' +
       '<li>Every paid plugin and pack beyond the free First Partner Pack, in one subscription</li>' +
       '<li>Every future tool joins your library at no extra cost</li>' +
