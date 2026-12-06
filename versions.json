@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "products": {
     "chroma": {
       "name": "Chroma",
-      "latest": "0.1.10",
-      "released": "2026-12-03",
+      "latest": "0.1.11",
+      "released": "2026-12-06",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=chroma",
       "notes_url": "https://audiocrafts.razburg.com/chroma/manual/",
-      "notes": "Opens at a comfortable, readable size and remembers the size you set. Knobs: Shift for fine, Cmd/Ctrl-click to reset, double-click to type a value."
+      "notes": "Footer hint now shows the real knob shortcuts: double-click to type a value, Cmd/Ctrl-click to reset (Option/Alt-click in Pro Tools)."
     },
     "prism": {
       "name": "Prism",
@@ -20,11 +20,11 @@
     },
     "lumen": {
       "name": "Lumen",
-      "latest": "0.5.4",
-      "released": "2026-12-03",
+      "latest": "0.5.6",
+      "released": "2026-12-06",
       "download_url": "https://audiocrafts.razburg.com/account/#claim=lumen",
       "notes_url": "https://audiocrafts.razburg.com/lumen/manual/",
-      "notes": "New live display: the source and the reverb drawn behind the decay curve while audio plays. Opens at a comfortable, readable size and remembers the size you set."
+      "notes": "Smoother live display: the source and reverb graph now moves smoothly instead of flickering. Footer hint now shows the real knob shortcuts: double-click to type a value, Cmd/Ctrl-click to reset (Option/Alt-click in Pro Tools)."
     },
     "convert": {
       "name": "Convert",
