@@ -1,5 +1,13 @@
 // Site navigation: account link label, mobile menu, scroll reveal.
 (function () {
+
+  // Years of experience: Raz started professionally in 1999. Counted as
+  // (current year - 2000) so it reads "more than 26" in 2026 and grows each year.
+  try {
+    var yrs = String(new Date().getFullYear() - 2000);
+    var ys = document.querySelectorAll("[data-exp-years]");
+    for (var yi = 0; yi < ys.length; yi++) ys[yi].textContent = yrs;
+  } catch (e3) {}
   // Show "My plugins" instead of "Sign in" when a Supabase session is stored.
   var session = null;
   try {
