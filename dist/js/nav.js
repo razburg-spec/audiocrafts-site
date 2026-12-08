@@ -1,5 +1,13 @@
 // Site navigation: account link label, mobile menu, scroll reveal.
 (function () {
+
+  // Years of experience: Raz started professionally in 1999. Counted as
+  // (current year - 2000) so it reads "more than 26" in 2026 and grows each year.
+  try {
+    var yrs = String(new Date().getFullYear() - 2000);
+    var ys = document.querySelectorAll("[data-exp-years]");
+    for (var yi = 0; yi < ys.length; yi++) ys[yi].textContent = yrs;
+  } catch (e3) {}
   // Show "My plugins" instead of "Sign in" when a Supabase session is stored.
   var session = null;
   try {
@@ -83,6 +91,54 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  // Launch countdown in the announcement bar (Pro Partner Pack + subscription).
+  // Each digit sits in its own lit tile; shows only the time left, gone after launch.
+  (function () {
+    var LAUNCH = Date.UTC(2026, 11, 15, 12, 0, 0);
+    var bar = document.querySelector("#peek summary .wrap");
+    if (!bar || Date.now() >= LAUNCH) return;
+    var el = document.createElement("span");
+    el.className = "cd";
+    el.setAttribute("role", "timer");
+    var units = ["d", "h", "m", "s"], tiles = {}, html = '<span class="l">Launch in</span>';
+    for (var u = 0; u < 4; u++) {
+      if (u) html += '<span class="sep" aria-hidden="true"></span>';
+      html += '<span class="grp g-' + units[u] + '" aria-hidden="true"><span class="digs"></span><span class="u">' + units[u] + '</span></span>';
+    }
+    el.innerHTML = html;
+    bar.insertBefore(el, bar.querySelector(".go") || null);
+    function setGroup(unit, str) {
+      var box = el.querySelector(".g-" + unit + " .digs"), list = tiles[unit];
+      if (!list || list.length !== str.length) {
+        box.innerHTML = "";
+        list = tiles[unit] = [];
+        for (var i = 0; i < str.length; i++) {
+          var t = document.createElement("span"); t.className = "tile"; t.textContent = str[i];
+          box.appendChild(t); list.push(t);
+        }
+        return;
+      }
+      for (var j = 0; j < str.length; j++) {
+        if (list[j].textContent !== str[j]) {
+          list[j].textContent = str[j];
+          list[j].classList.remove("flip"); void list[j].offsetWidth; list[j].classList.add("flip");
+        }
+      }
+    }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    var t;
+    function tick() {
+      var left = Math.floor((LAUNCH - Date.now()) / 1000);
+      if (left <= 0) { clearInterval(t); el.remove(); return; }
+      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
+          m = Math.floor(left % 3600 / 60), s = left % 60;
+      setGroup("d", pad(d)); setGroup("h", pad(h)); setGroup("m", pad(m)); setGroup("s", pad(s));
+      el.setAttribute("aria-label", "Launch in " + d + " days " + h + " hours " + m + " minutes");
+    }
+    tick();
+    t = setInterval(tick, 1000);
+  })();
 
   var items = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) {
