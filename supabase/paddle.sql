@@ -71,6 +71,8 @@ grant select (paddle_subscription_id, environment, status, current_period_end, s
 revoke all on public.paddle_events from anon, authenticated;
 
 -- ── Entitlement ──────────────────────────────────────────────────────────
+-- NOTE: redeem.sql redefines has_pro() to also count prepaid code grants.
+-- If you re-run this file after redeem.sql, re-run redeem.sql afterwards.
 -- Active, trialing and past_due (Paddle is still retrying the card) keep access.
 -- A cancellation at period end keeps status 'active' until the period is over.
 create or replace function public.has_pro(p_user uuid)

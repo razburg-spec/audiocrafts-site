@@ -1,2 +1,2 @@
-fe39ddae16ea115bf11376eb5b3bf51978a5c717d64da4e4a679deee27e1e1ae  Lumen-0.5.4-mac.pkg
-42b8a7172f6c02cabbfcc6122bc1600bb33731a0c002afffa06b79036f47cd11  Lumen-0.5.4-Windows-Setup.exe
+3f317d4264f3d7b87113e6f1aa441f6f825837a862f8624b2f7fd9cb8308e6b5  Lumen-0.5.8-Windows-Setup.exe
+e4a4a1143181e3b7a1f8c8831fd84d9cf9e3c77fbffeb308d02f5ebcfd608863  Lumen-0.5.8-mac.pkg

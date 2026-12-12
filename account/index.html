@@ -94,6 +94,9 @@ input:focus{outline:none;border-color:var(--blue)}
 .pro .perks li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
 .pro .trialnote{color:var(--text);background:rgba(255,180,94,.07);border:1px solid rgba(255,180,94,.3);border-radius:10px;padding:10px 14px;margin-top:12px}
 .pro .trialnote b{color:var(--amber)}
+.pro .redeem{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pro .redeem input{flex:1 1 220px;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;color:var(--text);font:600 14px/1.2 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pro .redeem-toggle{background:none;border:0;padding:0;margin-top:12px;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 .pro .price{margin-top:12px;font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em}
 .pro .side{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .pro .links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
@@ -328,6 +331,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
   // "Keep me posted" links in our emails open /account/?updates=1: after sign-in,
   // turn email updates on (the click is the opt-in) and show the switch so it can be undone.
   var wantUpdates = new URLSearchParams(location.search).get("updates") === "1";
+  var wantCode = (new URLSearchParams(location.search).get("redeem") || "").slice(0, 40);
   async function optInFromLink() {
     history.replaceState(null, "", location.pathname + location.hash);
     var box = $("pref-news"), card = box.closest(".prefs"), out = $("pref-msg");
@@ -425,10 +429,10 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     setTimeout(function () { waitForPro(n + 1); }, 3000);
   }
   function fmtDate(d) { return d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : ""; }
-  function renderPro(session, sub, hadSub) {
+  function renderPro(session, sub, hadSub, grant) {
     proSession = session;
     var box = $("pro");
-    if (!proEnabled) { box.classList.add("hidden"); return; }
+    if (!proEnabled && !grant) { box.classList.add("hidden"); return; }
     box.classList.remove("hidden");
     var title = '<div><div class="pname">Pro Partner Pack</div>';
     if (proWaiting) {
@@ -436,6 +440,12 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       return;
     }
     var active = sub && ["active", "trialing", "past_due"].indexOf(sub.status) >= 0;
+    if (!active && grant) {
+      box.innerHTML = title + '<p>' + esc("Active until " + fmtDate(grant.ends_at) + ", with a prepaid code. No card, nothing renews.") + ' Gravity, Vertex, Shear and every Pro tool released in that time are included, with support and updates for macOS and Windows. Each plugin runs on up to two computers.</p>' +
+        redeemHtml(false) + '</div><div class="side"><span class="status on">Prepaid</span></div><div class="msg" id="pro-msg"></div>';
+      wireRedeem(session);
+      return;
+    }
     if (active) {
       var line;
       if (sub.scheduled_change === "cancel") line = "Cancelled. Your Pro tools keep working until " + fmtDate(sub.scheduled_change_at || sub.current_period_end) + ".";
@@ -462,8 +472,9 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       '</ul>' +
       '<p>Unlike a one-time purchase, a subscription keeps you current. New tools arrive as they are released, and updates and support stay available, so you can keep working with our plugins without interruption. Cancel any time. Each plugin runs on up to two computers.</p>' +
       (trial ? '<p class="trialnote"><b>Try it free for 14 days.</b> Enter a payment method to start your trial. You are not charged today: your first payment of $4.99 is on day 15, and then every month. Cancel any time before the trial ends and you pay nothing.</p>' : '') +
-      '<div class="price">' + (trial ? '14 days free, then $4.99 / month' : '$4.99 / month') + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div></div>' +
+      '<div class="price">' + (trial ? '14 days free, then $4.99 / month' : '$4.99 / month') + (pcfg.environment === "sandbox" ? ' · TEST MODE' : '') + '</div>' + redeemHtml(!!wantCode) + '</div>' +
       '<div class="side"><button class="btn primary small" id="pro-go">' + (trial ? 'Start 14-day free trial' : 'Subscribe') + '</button></div><div class="msg" id="pro-msg"></div>';
+    wireRedeem(session);
     $("pro-go").addEventListener("click", async function () {
       var b = this; b.disabled = true;
       try {
@@ -478,6 +489,34 @@ h1{font-weight:700!important;letter-spacing:-.025em}
         msg($("pro-msg"), "Checkout could not open. Please refresh the page and try again.");
       }
       b.disabled = false;
+    });
+  }
+
+  // Prepaid codes (deal sites): "Have a code?" opens a small form.
+  function redeemHtml(open) {
+    return '<button type="button" class="redeem-toggle" id="redeem-toggle"' + (open ? ' hidden' : '') + '>Have a code?</button>' +
+      '<form class="redeem" id="redeem-form"' + (open ? '' : ' hidden') + '><input id="redeem-code" autocomplete="off" spellcheck="false" placeholder="RBA-XXXX-XXXX-XXXX" maxlength="40" value="' + esc(wantCode) + '"><button class="btn small" type="submit">Redeem</button></form>';
+  }
+  function wireRedeem(session) {
+    var t = $("redeem-toggle"), f = $("redeem-form");
+    if (!f) return;
+    if (t) t.addEventListener("click", function () { t.hidden = true; f.hidden = false; $("redeem-code").focus(); });
+    f.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var code = $("redeem-code").value.trim();
+      if (!code) return;
+      var b = f.querySelector("button"); b.disabled = true;
+      var r = await sb.rpc("redeem_code", { p_code: code });
+      b.disabled = false;
+      var d = r.data || {};
+      if (r.error || !d.ok) {
+        var why = { invalid: "That code was not found. Check it and try again.", used: "That code has already been used.", already_yours: "You already redeemed this code.", too_many_attempts: "Too many tries. Please wait an hour and try again." }[d.error];
+        msg($("pro-msg"), why || "The code could not be redeemed. Please try again, or write to audiocrafts@razburg.com.");
+        return;
+      }
+      wantCode = "";
+      if (history.replaceState) history.replaceState(null, "", location.pathname);
+      loadDashboard(session);
     });
   }
 
@@ -498,6 +537,7 @@ h1{font-weight:700!important;letter-spacing:-.025em}
       sb.from("downloads").select("*").eq("published", true).order("platform"),
       sb.rpc("my_plugins"),
       sb.from("activations").select("id,product_slug,machine_name,created_at,last_seen").order("created_at"),
+      sb.from("pro_grants").select("source,starts_at,ends_at").gt("ends_at", new Date().toISOString()).order("ends_at", { ascending: false }),
       proEnabled ? sb.from("subscriptions").select("environment,status,current_period_end,scheduled_change,scheduled_change_at,cancel_url,update_payment_url,updated_at").order("updated_at", { ascending: false }) : Promise.resolve({ data: [] })
     ]);
     var err = res[0].error || res[1].error || res[2].error || res[3].error;
@@ -508,11 +548,13 @@ h1{font-weight:700!important;letter-spacing:-.025em}
     var names = {}; res[0].data.forEach(function (p) { names[p.slug] = p.name; });
     var wrap = $("products"); wrap.innerHTML = "";
     renderActivationRequest(session, names, pcs);
-    var subs = (res[4] && res[4].data) || [];
+    var grants = (res[4] && !res[4].error && res[4].data) || [];
+    var grant = grants.some(function (g) { return new Date(g.starts_at) <= new Date(); }) ? grants[0] : null;
+    var subs = (res[5] && res[5].data) || [];
     var liveSub = subs.filter(function (x) { return ["active", "trialing", "past_due"].indexOf(x.status) >= 0; })[0] || null;
     var envName = pcfg.environment === "sandbox" ? "sandbox" : "live";
     var hadSub = subs.some(function (x) { return x.environment === envName; });
-    renderPro(session, liveSub, hadSub);
+    renderPro(session, liveSub, hadSub, grant);
 
     // Standalone free tools (Convert) are listed apart from the plugins.
     var TOOLS = { convert: true };
